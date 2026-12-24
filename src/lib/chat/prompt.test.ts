@@ -87,6 +87,17 @@ describe('the prompt for a planned trip', () => {
     }
   });
 
+  it('writes out the days, so nobody counts evenings or the nights of a show in their head', () => {
+    const lines = part(text, 'DAY BY DAY').split('\n');
+    const on = (date: string) => lines.find((l) => l.includes(date))!;
+    // They land on Wednesday 10 March, so Thursday is their second evening, and the opera is not on it.
+    expect(on('Thursday 11 March')).toContain('day 3, evening 2 in Budapest');
+    expect(on('Thursday 11 March')).not.toContain('Hunyadi');
+    expect(on('Friday 12 March')).toContain('Hunyadi László at the Opera House at 6 pm');
+    expect(on('Tuesday 16 March')).toContain('evening 2 in Vienna');
+    expect(on('Tuesday 9 March')).toBeUndefined();
+  });
+
   it('warns about a holiday on the morning they leave a city', () => {
     expect(part(text, 'PUBLIC HOLIDAYS')).toMatch(/National Day.*Mon 15 Mar/);
     // The page shows 15 March as a Vienna day, because that is where they sleep.

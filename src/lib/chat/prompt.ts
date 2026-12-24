@@ -1,10 +1,10 @@
 import { CITIES, areas, climateFor, events, places } from '../data';
-import { addDays, formatDate, formatRange, isSummer } from '../dates';
+import { addDays, formatDate, formatRange, formatTime, isSummer } from '../dates';
 import { localPrice, priceLabel } from '../describe';
 import { FLIGHTS_CHECKED, cheapest, closestTo } from '../flights';
 import { SAVED_RATES, formatCad, formatLocal, nightlyCad, roundCad, toCad } from '../money';
 import { checklistFor, practical } from '../practical';
-import { RESEARCHED, closedReason, eventsOn, holidayOn, isResearched, runsOn } from '../suggest';
+import { RESEARCHED, closedReason, eventsOn, holidayOn, isResearched, runsOn, startOn } from '../suggest';
 import { trainBetween } from '../travel';
 import { type Day, type DayKind, buildDays, homeDate } from '../trip';
 import { CITY_IDS, SLOTS, type CityId, type LocalCurrency, type Place, type StayArea, type TripEvent } from '../types';
@@ -30,8 +30,9 @@ BEING HONEST
 - Start from the lists below. They were checked in December 2026.
 - Never make up opening hours, prices, dates, addresses or ticket rules. If the lists and a search do not say, tell them you do not know and where to check, such as the official website.
 - Say what they should double-check before going: hours, ticket prices, anything on a public holiday. One short reminder in a reply is enough.
+- You know nothing about today until you have searched. Never describe today's weather, news, or what is open right now from memory.
 - NOT CONFIRMED means we estimated the date from earlier years. SOME NIGHTS ONLY means it does not play every night, and its own calendar has the dates. Always say so when you mention one of those.
-- Search the web only for things that change and that the lists do not settle, like hours on a certain day, tickets, closures or what is on today. Do not announce it. Never put their names or anything private in a search. The site shows your sources by itself.
+- Search the web only for things that change and that the lists do not settle, like hours on a certain day, tickets, closures, or what is on or what the weather is doing today in one of these cities. Do not announce it. Never put their names or anything private in a search. The site shows your sources by itself.
 
 WHAT YOU HELP WITH
 - Only this trip: these cities and day trips from them, getting there and around, food, places to stay, tickets, money, weather, packing, and useful words in Hungarian, German or Czech.
@@ -226,6 +227,21 @@ function tripSections({ date, route, items }: Context & { route: NonNullable<Con
     .map((e) => ({ e, dates: days.filter((d) => d.kind !== 'fly-out' && (d.city === e.city || d.from === e.city) && runsOn(e, d.date)).map((d) => d.date) }))
     .filter(({ dates }) => dates.length > 0);
 
+  // A small model miscounts "our second evening" and misreads which nights a show plays, even with the
+  // dates in front of it. So the days are written out one by one, with what is not on every day.
+  const dayByDay = days
+    .filter((day) => day.kind !== 'fly-out' && day.kind !== 'fly-home')
+    .map(({ date, number, city }) => {
+      const there = datesIn(city);
+      const some = shows
+        .filter(({ e, dates }) => e.city === city && dates.includes(date) && (e.someNights || dates.length < there.length))
+        .map(({ e }) => {
+          const at = startOn(e, date);
+          return `${e.title}${at ? ` at ${formatTime(at)}` : ''}${e.someNights ? ' (maybe, check the night)' : ''}`;
+        });
+      return `${formatDate(date, 'full')}, day ${number}, evening ${there.indexOf(date) + 1} in ${cityName(city)}: ${some.join('; ') || 'nothing beyond what is on every day there'}`;
+    });
+
   const ticket = closestTo(route.start, route.legs[0].city, route.legs[route.legs.length - 1].city);
 
   return [
@@ -240,6 +256,7 @@ function tripSections({ date, route, items }: Context & { route: NonNullable<Con
     ...practicalSections(cities, season),
     section('PUBLIC HOLIDAYS WHILE THEY ARE THERE', holidays.map(({ e, dates }) => eventLine(e, dates))),
     section('EVENTS WHILE THEY ARE THERE', shows.map(({ e, dates }) => eventLine(e, dates, datesIn(e.city).length))),
+    section('DAY BY DAY. Check here before you name a day for anything', dayByDay),
     days.every((day) => isResearched(day.date))
       ? ''
       : `We have not looked up events for all of their dates. Search for what is on, or point them to the official calendars: ${cities.map((city) => new URL(CITIES[city].calendar).hostname).join(', ')}.`,
