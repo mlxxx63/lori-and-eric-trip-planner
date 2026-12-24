@@ -119,6 +119,11 @@ describe('streamReply', () => {
     expect(text).toBe('Let me look.\n\nIt opens at 9.');
   });
 
+  it('keeps them apart when nothing in the stream says it searched', async () => {
+    const { text } = await run(stream([say('Let me look'), say('.'), say('Prague is mild. See wien.'), say('info too.'), end()]));
+    expect(text).toBe('Let me look.\n\nPrague is mild. See wien.info too.');
+  });
+
   it.each([
     ['trouble after the start', [say('First, the castle.'), trouble(502, 'provider_unavailable')]],
     ['running out of room', [say('First, the castle.'), end('length')]],

@@ -69,6 +69,11 @@ describe('parseReply', () => {
     expect(parse('[[idea:Free walk|morning|0]]')).toMatchObject([{ costCad: 0 }]);
   });
 
+  it('keeps the date of something that happens on one day', () => {
+    expect(parse('[[idea:Brass concert|evening|180|2027-03-16]]')).toMatchObject([{ title: 'Brass concert', date: '2027-03-16' }]);
+    expect(parse('[[idea:Brass concert|evening|180|next Tuesday]]')).toMatchObject([{ title: 'Brass concert', date: undefined }]);
+  });
+
   it('shows plain text without bold marks or gaps between buttons', () => {
     expect(parse('Try **Schönbrunn** first')).toEqual([{ type: 'text', text: 'Try Schönbrunn first' }]);
     expect(parse('Try *')).toEqual([{ type: 'text', text: 'Try ' }]);

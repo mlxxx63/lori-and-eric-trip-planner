@@ -156,6 +156,7 @@ async function* attempt(request: object, signal: AbortSignal, onCost: (usd: numb
   const found = new Map<string, Citation>();
   let started = false;
   let searched = false;
+  let tail = '';
   let finish: string | null | undefined;
   try {
     for await (const chunk of chunks(res.body)) {
@@ -177,9 +178,12 @@ async function* attempt(request: object, signal: AbortSignal, onCost: (usd: numb
       if (!started) text = text.trimStart();
       if (!text) continue;
       // Words from before and after a search arrive as one run.
-      if (searched && started) text = `\n\n${text.trimStart()}`;
+      // A search can also go by unannounced, leaving "Let me look.Prague" with nothing in between.
+      const joined = /\p{Ll}{2}[.!?]$/u.test(tail) && /^\p{Lu}/u.test(text);
+      if (started && (searched || joined)) text = `\n\n${text.trimStart()}`;
       searched = false;
       started = true;
+      tail = (tail + text).slice(-3);
       yield text;
     }
   } catch (error) {

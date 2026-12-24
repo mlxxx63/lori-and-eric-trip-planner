@@ -30,7 +30,8 @@ BEING HONEST
 - Start from the lists below. They were checked in December 2026.
 - Never make up opening hours, prices, dates, addresses or ticket rules. If the lists and a search do not say, tell them you do not know and where to check, such as the official website.
 - Say what they should double-check before going: hours, ticket prices, anything on a public holiday. One short reminder in a reply is enough.
-- You know nothing about today until you have searched. Never describe today's weather, news, or what is open right now from memory.
+- Anything about today, like the weather or what is open, comes from a search, never from memory.
+- For tickets, name the venue's own website. Resellers charge more.
 - NOT CONFIRMED means we estimated the date from earlier years. SOME NIGHTS ONLY means it does not play every night, and its own calendar has the dates. Always say so when you mention one of those.
 - Search the web only for things that change and that the lists do not settle, like hours on a certain day, tickets, closures, or what is on or what the weather is doing today in one of these cities. Do not announce it. Never put their names or anything private in a search. The site shows your sources by itself.
 
@@ -45,6 +46,7 @@ const BUTTONS = `BUTTONS
 When you recommend something they could do, put its marker on a line of its own right after you mention it. The site turns it into a button that adds it to their plan.
 - From the lists below: copy the marker at the start of its line exactly, like {example}
 - Not in the lists: [[idea:Short name|evening|120]] with a name, then morning, afternoon or evening, then the whole Canadian dollars for the two of them, digits only, or ? if you do not know.
+- If it happens on one set date, end with that date, like [[idea:Short name|evening|120|2027-03-16]].
 - At most four markers in a reply, and none for something already in their plan. Never make up an id, and never write any other kind of marker.`;
 
 /** Cut without leaving half an emoji, which some providers refuse. */

@@ -7,7 +7,7 @@ export const MAX_QUESTION = 2_000;
 export type Segment =
   | { type: 'text'; text: string }
   | { type: 'add'; refId: string }
-  | { type: 'idea'; title: string; slot: Slot; costCad: number | null }
+  | { type: 'idea'; title: string; slot: Slot; costCad: number | null; date?: string }
   | { type: 'source'; title: string; url: string };
 
 // From [[ to ]], or to the end of the line if it never closes. One that never closes is
@@ -30,11 +30,12 @@ function readMarker(inner: string, isKnownId: (id: string) => boolean): Segment 
     case 'add':
       return parts.length === 1 && isKnownId(parts[0]) ? { type: 'add', refId: parts[0] } : null;
     case 'idea': {
-      const [title, when, price] = parts;
+      const [title, when, price, day] = parts;
       const slot = SLOTS.find((s) => s === when?.toLowerCase());
       const cost = /^(?:\$?(\d{1,6})|\?)$/.exec(price ?? '');
-      if (parts.length !== 3 || !title || !slot || !cost) return null;
-      return { type: 'idea', title, slot, costCad: cost[1] ? Number(cost[1]) : null };
+      if (parts.length < 3 || parts.length > 4 || !title || !slot || !cost) return null;
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(day ?? '') ? day : undefined;
+      return { type: 'idea', title, slot, costCad: cost[1] ? Number(cost[1]) : null, date };
     }
     case 'source': {
       const [title, url] = parts;

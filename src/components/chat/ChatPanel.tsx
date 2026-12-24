@@ -250,7 +250,10 @@ function AddButton({ segment, trip, viewing }: { segment: Extract<Segment, { typ
   const days = buildDays(trip.route);
   const viewed = days.filter((d) => d.date === viewing);
   const event = ref && isEvent(ref) ? ref : null;
-  const day = (event ? [...viewed, ...days] : viewed).find((d) => d.kind !== 'fly-out' && (!ref || ref.city === d.city) && (!event || runsOn(event, d.date)));
+  // Something found online for a set date goes on that date, or is kept for later if they are not there then.
+  const on = segment.type === 'idea' ? segment.date : undefined;
+  const day = (on ? days.filter((d) => d.date === on) : event ? [...viewed, ...days] : viewed)
+    .find((d) => d.kind !== 'fly-out' && (!ref || ref.city === d.city) && (!event || runsOn(event, d.date)));
   const date = day?.date ?? '';
   const slot: Slot = ref ? slotFor(ref, date) : segment.type === 'idea' ? segment.slot : 'afternoon';
   const added = liveItems(trip).some((i) => (ref ? i.refId === ref.id : i.title === title));
