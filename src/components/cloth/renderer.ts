@@ -214,7 +214,10 @@ export class ClothRenderer {
     const narrow = this.width < 700;
     const radius = (narrow ? 30 : 46) + this.season * (narrow ? 12 : 22);
     // The noon sun stands at about 36 degrees in early March and 65 in early July.
-    const skyTop = Math.max(this.view.clearTop, 0) + radius * 1.15 + 6;
+    // Beside the words it has the sky to itself, so it can rise clear of the towers.
+    const sunX = this.width * (narrow ? 0.86 : 0.88);
+    const beside = sunX - radius * 1.4 > this.view.words.right;
+    const skyTop = Math.max(beside ? Math.min(this.view.clearTop, 84) : this.view.clearTop, 0) + radius * 1.15 + 6;
     const altitude = 0.42 + 0.58 * this.season;
     const low = ground - this.artHeight * 0.62;
     const sunY = low + (Math.min(skyTop, low) - low) * altitude;
@@ -229,7 +232,7 @@ export class ClothRenderer {
     gl.uniform1f(this.at.uCentre, this.centre);
     gl.uniform2f(this.at.uArt, this.layout.width, ART_TOP);
     gl.uniform1f(this.at.uArtBelow, ART_BOTTOM);
-    gl.uniform3f(this.at.uSun, this.width * (narrow ? 0.86 : 0.88), sunY, radius);
+    gl.uniform3f(this.at.uSun, sunX, sunY, radius);
     gl.uniform3f(this.at.uTouch, this.touch.x, this.touch.y, this.touch.strength);
     gl.uniform2f(this.at.uWords, this.view.words.right, this.view.words.bottom);
     gl.uniform1i(this.at.uFrieze, 0);

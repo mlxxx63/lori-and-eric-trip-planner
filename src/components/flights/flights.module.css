@@ -19,9 +19,11 @@
 .journey li:last-child { justify-items: end; text-align: right; }
 .journey .via::before { background: var(--resist); }
 .journey .via span:first-child { color: var(--ink-soft); font-size: 0.89rem; }
-.journey > p { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.95rem; }
+.journey > p svg { flex: none; margin-top: 0.25em; }
+.journey > p { display: flex; align-items: flex-start; gap: 0.45rem; margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.95rem; }
 
 .seasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem clamp(1.5rem, 4vw, 3.5rem); }
+.oneSeason { max-width: 46rem; }
 .list { margin-top: 0.8rem; border-top: 1px solid var(--thread); }
 .list li { border-bottom: 1px solid var(--thread); }
 .list a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.9rem; padding: 0.85rem 0.6rem; margin-inline: -0.6rem; border-radius: 12px; color: inherit; text-decoration: none; }
@@ -37,10 +39,11 @@
 .tips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem clamp(1.5rem, 4vw, 3.5rem); margin: 1.2rem 0 1.6rem; }
 .tips strong { display: block; font-size: 1.1rem; }
 
-.booked { margin-top: 1.5rem; }
-.booked summary { display: inline-flex; align-items: center; min-height: 52px; padding: 0.4rem 1.2rem; border: 2px solid var(--thread); border-radius: var(--round); color: var(--indigo); font-weight: 600; cursor: pointer; list-style: none; }
-.booked summary::-webkit-details-marker { display: none; }
-@media (hover: hover) { .booked summary:hover { background: var(--wash-deep); } }
+.booked, .more { margin-top: 1.5rem; }
+.more[open] summary { margin-bottom: 1.4rem; }
+.booked summary, .more summary { display: inline-flex; align-items: center; min-height: 52px; padding: 0.4rem 1.2rem; border: 2px solid var(--thread); border-radius: var(--round); color: var(--indigo); font-weight: 600; cursor: pointer; list-style: none; }
+.booked summary::-webkit-details-marker, .more summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .booked summary:hover, .more summary:hover { background: var(--wash-deep); } }
 .booked form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 40rem; margin-top: 1.2rem; }
 .booked label { display: grid; gap: 0.3rem; font-weight: 600; }
 .booked :global(.field) { font-weight: 400; }
@@ -49,7 +52,14 @@
 .done button { padding: 0.4rem 0; background: none; border: 0; color: var(--indigo-bright); text-decoration: underline; text-underline-offset: 0.2em; }
 
 @media (max-width: 860px) { .seasons, .tips { grid-template-columns: minmax(0, 1fr); } }
+/* On a phone the thread runs down the side, one stop to a line */
+@media (max-width: 640px) {
+  .journey ol { display: grid; gap: 0.75rem; }
+  .journey ol::before { inset: 10px auto 10px 6px; width: 4px; height: auto; background: radial-gradient(circle at 2px 2px, var(--indigo-bright) 1.7px, transparent 2.1px) 0 0 / 4px 9px repeat-y; }
+  .journey li, .journey li:last-child { display: flex; flex-wrap: wrap; gap: 0 0.45rem; padding: 0 0 0 1.9rem; text-align: left; }
+  .journey li::before { top: 0.22em; left: 0; }
+  .journey .via span:first-child { font-size: inherit; }
+}
 @media (max-width: 480px) {
-  .journey { font-size: 0.93rem; }
   .booked form { grid-template-columns: minmax(0, 1fr); }
 }

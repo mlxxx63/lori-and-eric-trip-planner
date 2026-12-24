@@ -1,5 +1,5 @@
-import { events, places } from './data';
-import { daysBetween, formatDate, isSummer, weekday } from './dates';
+import { events, isEvent, places } from './data';
+import { daysBetween, formatDate, isSummer, partOfDay, weekday } from './dates';
 import type { Day } from './trip';
 import type { BestTime, CityId, Place, Slot, TripEvent } from './types';
 
@@ -12,6 +12,10 @@ export const isResearched = (date: string) => RESEARCHED.some((w) => w.from <= d
 
 export const runsOn = (e: TripEvent, date: string) =>
   e.startDate <= date && date <= e.endDate && !e.notOn?.includes(date) && (e.daysOfWeek.length === 0 || e.daysOfWeek.includes(weekday(date)));
+
+/** The time it starts that day, if we know it. */
+export const startOn = (e: TripEvent, date: string): string | null =>
+  !runsOn(e, date) ? null : typeof e.starts === 'string' ? e.starts : (e.starts?.[date] ?? null);
 
 const span = (e: TripEvent) => daysBetween(e.startDate, e.endDate);
 
@@ -53,6 +57,12 @@ export function placesFor(city: CityId, date: string, group: Group) {
 export function toSlot(best: BestTime, fallback: Slot = 'afternoon'): Slot {
   if (best === 'any') return fallback;
   return best === 'midday' ? 'afternoon' : best;
+}
+
+/** Where something goes in a day. A concert at 7 pm belongs in the evening, whichever part they were filling in. */
+export function slotFor(ref: Place | TripEvent, date: string, wanted: Slot | null = null): Slot {
+  const starts = isEvent(ref) ? startOn(ref, date) : null;
+  return starts ? partOfDay(starts) : (wanted ?? toSlot(ref.slot));
 }
 
 type Point = { lat: number; lng: number };
@@ -97,8 +107,12 @@ export function draftDay(day: Day, used: ReadonlySet<string>): Draft[] {
   const easy = free('see').filter((p) => p.slot !== 'morning' && (!tired || p.walking === 'easy'));
   here = add('afternoon', outdoors ?? nearest(easy, here, 0.25)) ?? here;
 
-  const tonight = tired ? undefined : today.find((e) => e.slot === 'evening' && span(e) <= 31 && ['music', 'show', 'festival'].includes(e.category));
-  add('evening', nearest(free('eat').filter((p) => p.kind === 'restaurant' && p.level !== 'treat'), tonight ?? here, 0.12));
+  const tonight = tired ? undefined : today.find((e) => slotFor(e, day.date) === 'evening' && span(e) <= 31 && ['music', 'show', 'festival'].includes(e.category));
+  const supper = () => add('evening', nearest(free('eat').filter((p) => p.kind === 'restaurant' && p.level !== 'treat'), tonight ?? here, 0.12));
+  // An opera that starts at six leaves no time to eat first
+  const early = tonight && (startOn(tonight, day.date) ?? '19:00') < '18:30';
+  if (!early) supper();
   add('evening', tonight ?? (tired ? undefined : nearest(free('evening'), here, 0.4)));
+  if (early) supper();
   return drafts;
 }

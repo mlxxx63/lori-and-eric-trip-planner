@@ -36,15 +36,10 @@
 
 .card { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 1.1rem; }
 .card.plain { grid-template-columns: minmax(0, 1fr); padding: 1rem 1.15rem; border-radius: var(--round); background: var(--resist); }
-.photo { width: 132px; height: 132px; object-fit: cover; border-radius: var(--round); background: var(--wash-deep); }
-/* No photo: a swatch of the city's own dye with a printed dot pattern */
+.photo { width: 132px; height: 132px; object-fit: cover; border-radius: var(--round); }
 .noPhoto {
   height: 132px;
   border-radius: var(--round);
-  background:
-    radial-gradient(circle, var(--resist) 2.2px, transparent 2.8px) 0 0 / 22px 22px,
-    radial-gradient(circle, var(--dye) 4px, transparent 4.6px) 11px 11px / 22px 22px,
-    var(--indigo);
 }
 .card[data-closed] .photo { filter: saturate(0.3) opacity(0.7); }
 .body { min-width: 0; }
@@ -59,7 +54,7 @@
 .links a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; }
 .credit { font-size: 0.86rem; color: var(--ink-soft); overflow-wrap: anywhere; }
 .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.7rem; }
-.added { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 46px; padding-inline: 0.95rem; border-radius: 12px; background: var(--dye-wash); color: var(--dye-ink); font-weight: 700; }
+.added { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 46px; padding-inline: 0.95rem; border-radius: 12px; background: var(--wash-deep); color: var(--indigo); font-weight: 700; }
 .toggle svg { transition: rotate 200ms var(--out); }
 .toggle[aria-expanded='true'] svg { rotate: 180deg; }
 .elsewhere { margin-top: 0.4rem; font-size: 0.93rem; color: var(--ink-soft); }

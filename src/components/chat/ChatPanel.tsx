@@ -3,12 +3,12 @@
 import { ArrowUp, Check, ExternalLink, Plus, RotateCcw, Square, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { parseReply, type Segment } from '@/lib/chat/reply';
-import { CITIES, findRef, refTitle } from '@/lib/data';
+import { CITIES, findRef, isEvent, refTitle } from '@/lib/data';
 import { formatDate, isSummer } from '@/lib/dates';
 import { useMedia } from '@/lib/media';
 import { formatCad } from '@/lib/money';
 import { addItems, fromRef, useStore } from '@/lib/store';
-import { toSlot } from '@/lib/suggest';
+import { runsOn, slotFor } from '@/lib/suggest';
 import { buildDays, liveItems } from '@/lib/trip';
 import type { Slot, Trip } from '@/lib/types';
 import styles from './chat.module.css';
@@ -240,14 +240,19 @@ function Answer({ text, trip, viewing }: { text: string; trip: Trip | null; view
   );
 }
 
-/** Puts a suggestion on the day they are looking at, or keeps it for later when it belongs to another city. */
+/**
+ * Puts a suggestion on the day they are looking at, or keeps it for later when it belongs to another city.
+ * An event goes on a day it is really on: the one they are looking at if that works, otherwise the first that does.
+ */
 function AddButton({ segment, trip, viewing }: { segment: Extract<Segment, { type: 'add' | 'idea' }>; trip: Trip; viewing: string | null }) {
   const ref = segment.type === 'add' ? findRef(segment.refId) : undefined;
   const title = ref ? refTitle(ref) : segment.type === 'idea' ? segment.title : '';
-  const slot: Slot = ref ? toSlot(ref.slot) : segment.type === 'idea' ? segment.slot : 'afternoon';
-  const day = viewing ? buildDays(trip.route).find((d) => d.date === viewing) : undefined;
-  const fits = day && day.kind !== 'fly-out' && (!ref || ref.city === day.city);
-  const date = fits ? day.date : '';
+  const days = buildDays(trip.route);
+  const viewed = days.filter((d) => d.date === viewing);
+  const event = ref && isEvent(ref) ? ref : null;
+  const day = (event ? [...viewed, ...days] : viewed).find((d) => d.kind !== 'fly-out' && (!ref || ref.city === d.city) && (!event || runsOn(event, d.date)));
+  const date = day?.date ?? '';
+  const slot: Slot = ref ? slotFor(ref, date) : segment.type === 'idea' ? segment.slot : 'afternoon';
   const added = liveItems(trip).some((i) => (ref ? i.refId === ref.id : i.title === title));
   const where = date ? `${formatDate(date, 'weekday')} ${slot}` : 'your saved ideas';
   const cost = segment.type === 'idea' && segment.costCad ? `, about ${formatCad(segment.costCad)} for two` : '';

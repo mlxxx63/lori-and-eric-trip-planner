@@ -50,7 +50,7 @@ export function Welcome({ season, onSeason, live }: Props) {
                 </label>
               ))}
             </fieldset>
-            <a className="btn" href="#dates">Pick our dates</a>
+            <a className={`btn ${styles.next}`} href="#dates">Choose the day you leave</a>
           </div>
         </div>
       </section>

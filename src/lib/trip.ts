@@ -1,6 +1,6 @@
-import { addDays, daysBetween } from './dates';
+import { addDays, daysBetween, partOfDay } from './dates';
 import { findRef, isEvent } from './data';
-import { runsOn } from './suggest';
+import { runsOn, startOn } from './suggest';
 import type { CityId, Leg, PlanItem, Route, Slot, Trip } from './types';
 
 export type DayKind = 'fly-out' | 'arrive' | 'stay' | 'move' | 'fly-home';
@@ -55,10 +55,22 @@ export function splitNights(cities: CityId[], nights: number): Leg[] {
 
 export const liveItems = (trip: Trip) => Object.values(trip.items).filter((i) => !i.deleted);
 
+/** In the order they were added, except that things with a time follow the clock. */
 export function itemsOn(trip: Trip, date: string, slot?: Slot): PlanItem[] {
-  return liveItems(trip)
+  const list = liveItems(trip)
     .filter((i) => i.date === date && (!slot || i.slot === slot))
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+  const timed = list.filter((i) => i.time).sort((a, b) => a.time!.localeCompare(b.time!));
+  return list.map((i) => (i.time ? timed.shift()! : i));
+}
+
+/** Moves something to another day. A concert takes its start time on the new day, anything else keeps what they set. */
+export function moveTo(item: PlanItem, date: string, slot: Slot = item.slot): Pick<PlanItem, 'date' | 'slot' | 'time'> {
+  const ref = findRef(item.refId);
+  const ours = ref && isEvent(ref) && (!item.time || item.time === startOn(ref, item.date));
+  if (!ours) return { date, slot, time: item.time };
+  const time = startOn(ref, date);
+  return { date, slot: time ? partOfDay(time) : slot, time };
 }
 
 /** Everything saved for later, or left without a day after the dates changed. */
@@ -94,7 +106,7 @@ export function changeRoute(trip: Trip, next: Omit<Route, 'updatedAt'>, now: num
       date = options[old.dayInCity]?.date ?? '';
     }
     if (date === item.date) continue;
-    items[item.id] = { ...item, date, updatedAt: now };
+    items[item.id] = { ...item, ...moveTo(item, date), updatedAt: now };
     if (!date) parked.push(items[item.id]);
   }
   return { trip: { ...trip, items, route: { ...next, updatedAt: now } }, parked };

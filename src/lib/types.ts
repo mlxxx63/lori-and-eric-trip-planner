@@ -37,6 +37,8 @@ export interface TripEvent {
   /** "expected" means the 2027 date was estimated from earlier years. */
   dateStatus: 'confirmed' | 'expected';
   dateNote: string;
+  /** When it starts, as 19:30, or a time for each date it differs. Left out when we don't know. */
+  starts?: string | Record<string, string>;
   timeNote: string;
   slot: BestTime;
   durationHours: number;

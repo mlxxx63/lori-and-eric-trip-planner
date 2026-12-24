@@ -99,6 +99,8 @@ a:hover { text-decoration-thickness: 0.14em; }
 .on-cloth .soft { color: var(--on-cloth-soft); }
 .small { font-size: 0.89rem; }
 .nums { font-variant-numeric: tabular-nums; }
+/* A date stays in one piece */
+.whole { white-space: nowrap; }
 
 .sr-only {
   position: absolute;
@@ -164,6 +166,22 @@ a:hover { text-decoration-thickness: 0.14em; }
 }
 .field::placeholder { color: var(--ink-soft); opacity: 1; }
 .field:focus { outline: none; border-color: var(--indigo-bright); }
+/* No photo, or one still on its way: a swatch of the city's own dye with printed dots */
+.swatch {
+  background:
+    radial-gradient(circle, var(--resist) 2.2px, transparent 2.8px) 0 0 / 22px 22px,
+    radial-gradient(circle, var(--dye) 4px, transparent 4.6px) 11px 11px / 22px 22px,
+    var(--indigo);
+}
+select.field {
+  appearance: none;
+  padding-right: 2.9rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2260' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 1.2rem;
+  text-overflow: ellipsis;
+}
 
 @media (max-width: 860px) { :root { --bar: 60px; } }
 

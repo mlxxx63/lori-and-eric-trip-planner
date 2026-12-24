@@ -8,7 +8,16 @@
 
 .source { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-size: 0.93rem; vertical-align: middle; }
 
-.when ul { margin-top: 0.7rem; border-radius: 20px; background: var(--resist); box-shadow: var(--lift); }
+.when { margin-top: 1rem; }
+.when summary { display: flex; align-items: center; gap: 0.3rem 1rem; min-height: 56px; cursor: pointer; list-style: none; }
+.when summary::-webkit-details-marker { display: none; }
+.when summary h3 { margin: 0; }
+.when summary span { margin-left: auto; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.when summary svg { flex: none; color: var(--indigo-bright); transition: rotate 200ms var(--out); }
+.when[open] summary svg { rotate: 180deg; }
+@media (hover: hover) { .when summary:hover h3 { color: var(--indigo-bright); } }
+.when:not([open]) { border-bottom: 1px solid var(--thread); }
+.when ul { margin-top: 0.4rem; border-radius: 20px; background: var(--resist); box-shadow: var(--lift); }
 .when li + li { border-top: 1px solid var(--wash-deep); }
 .when li > * { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; min-height: 66px; padding: 0.7rem 1.2rem; }
 .when li > span { display: block; }
@@ -50,8 +59,12 @@
 @media (hover: hover) { .notes summary:hover { color: var(--indigo-bright); } }
 
 @media (max-width: 860px) {
-  .columns { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-top: 1.6rem; }
-  .contents { position: static; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+  .columns { display: block; padding-top: 0.8rem; }
+  .columns section, .columns h3 { scroll-margin-top: 5rem; }
+  /* Stays in reach on this long page, and slides sideways */
+  .contents { top: 0; z-index: 2; display: flex; gap: 1.5rem; margin: 0 calc(var(--gutter) * -1) 1.4rem; padding: 0.35rem var(--gutter); overflow-x: auto; scrollbar-width: none; background: var(--wash); border-bottom: 1px solid var(--thread); }
+  .contents::-webkit-scrollbar { display: none; }
+  .contents a { flex: none; }
 }
 @media (max-width: 560px) {
   .phrases li { grid-template-columns: minmax(0, 1fr) 48px; padding-block: 0.6rem; }

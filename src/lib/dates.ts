@@ -1,3 +1,5 @@
+import type { Slot } from './types';
+
 // All trip dates are plain YYYY-MM-DD strings handled in UTC, so clock changes
 // (Canada 14 March, Europe 28 March 2027) can never shift a day.
 const DAY = 86_400_000;
@@ -51,6 +53,8 @@ export function formatTime(hhmm: string) {
   const [h, m] = hhmm.split(':').map(Number);
   return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
 }
+
+export const partOfDay = (hhmm: string): Slot => (hhmm < '12:00' ? 'morning' : hhmm < '17:00' ? 'afternoon' : 'evening');
 
 /** Today in the visitor's own time zone. */
 export function today(now = new Date()) {

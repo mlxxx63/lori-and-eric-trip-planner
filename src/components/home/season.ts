@@ -18,7 +18,7 @@ export interface Season {
   crowds: string;
   on: string;
   mind: string;
-  /** Events worth travelling for, best first. */
+  /** Events worth travelling for, best first. All of them fall while they'd be in that city on the suggested dates. */
   highlights: string[];
 }
 
@@ -45,7 +45,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     crowds: 'Quiet. You can walk up to most things.',
     on: 'Easter markets in all three cities, Hungary’s National Day on the 15th, opera and concerts in full season',
     mind: 'Pack a warm coat. Prague’s palace gardens and some river boats don’t open until April.',
-    highlights: ['vienna-easter-market-schonbrunn', 'budapest-national-day-15-march', 'prague-easter-markets-old-town', 'vienna-eroica-beethoven-palais-lobkowitz'],
+    highlights: ['vienna-easter-market-schonbrunn', 'budapest-opera-hunyadi-laszlo', 'prague-easter-markets-old-town', 'vienna-eroica-beethoven-palais-lobkowitz'],
   },
   july: {
     id: 'july',
@@ -56,7 +56,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     crowds: 'Busy. Book the big sights a few weeks ahead.',
     on: 'Free open-air films at Vienna City Hall, Shakespeare in Prague Castle, concerts under the stars in Budapest',
     mind: 'Some afternoons go past 30°. The opera houses in Vienna and Prague close for the summer.',
-    highlights: ['vienna-film-festival-rathausplatz', 'prague-shakespeare-castle-romeo', 'budapest-ter-zene-parliament-concerts', 'vienna-grafenegg-four-seasons'],
+    highlights: ['vienna-film-festival-rathausplatz', 'prague-shakespeare-castle-romeo', 'budapest-margaret-island-sunset-boulevard', 'vienna-grafenegg-four-seasons'],
   },
 };
 

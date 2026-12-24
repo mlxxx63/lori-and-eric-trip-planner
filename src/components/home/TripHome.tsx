@@ -66,7 +66,7 @@ export function TripHome({ trip }: { trip: Trip }) {
             ) : (
               <h1>Welcome home, {GIFT.names}</h1>
             )}
-            <p>{formatDate(start)} to {formatDate(home, 'full')}</p>
+            <p><span className="whole">{formatDate(start)}</span> to <span className="whole">{formatDate(home, 'full')}</span></p>
             <div className={styles.buttons}>
               <Link className="btn" href={here ? `/plan?day=${here.date}` : '/plan'}>{here ? 'See today’s plan' : until > 0 ? 'Plan our days' : 'Look back at our days'}</Link>
               <Link className="btn quiet" href="/dates">Change dates</Link>

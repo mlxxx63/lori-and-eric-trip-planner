@@ -7,6 +7,7 @@ import { createSync, type SyncStatus } from './sync/engine';
 import { mergeTrips, stampAfter } from './sync/merge';
 import { createRemote } from './sync/remote';
 import { parseTrip } from './sync/schema';
+import { startOn } from './suggest';
 import { newItemId, newTripId } from './sync/share-code';
 import { changeRoute } from './trip';
 import type { CityId, PlanItem, Place, Route, Slot, StayChoice, Trip, TripEvent } from './types';
@@ -162,6 +163,7 @@ export const fromRef = (ref: Place | TripEvent, date: string, slot: Slot): NewIt
   slot,
   title: refTitle(ref),
   refId: ref.id,
+  time: isEvent(ref) ? startOn(ref, date) : null,
   costCad: costForTwo(ref, state.rates),
   url: ref.officialUrl,
   // A concert hall is not a concert

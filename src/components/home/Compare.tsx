@@ -80,7 +80,7 @@ export function Compare({ season, onSeason }: { season: SeasonId; onSeason: (s: 
 function Highlight({ event, big }: { event: TripEvent; big?: boolean }) {
   return (
     <article className={big ? styles.big : styles.small} data-city={event.city}>
-      {event.photo && <img src={photoSrc(event.photo, big ? 960 : 330)} alt="" loading="lazy" referrerPolicy="no-referrer" />}
+      {event.photo && <img src={photoSrc(event.photo, big ? 960 : 330)} alt="" className="swatch" referrerPolicy="no-referrer" />}
       <div>
         <h4>{event.title}</h4>
         <p className={styles.when}><span>{CITIES[event.city].name}</span> {eventDates(event)}</p>

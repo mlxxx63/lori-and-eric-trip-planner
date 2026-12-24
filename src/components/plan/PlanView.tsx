@@ -97,7 +97,7 @@ function Planner({ trip }: { trip: Trip }) {
             )}
             {after && (
               <button className="btn" onClick={() => select(after.date, true)}>
-                {formatDate(after.date, 'short')}{after.city !== day.city ? `, ${CITIES[after.city].name}` : ''} <ArrowRight size={20} aria-hidden="true" />
+                {formatDate(after.date, 'short')}{after.city !== day.city && <span className={styles.where}>{CITIES[after.city].name}</span>} <ArrowRight size={20} aria-hidden="true" />
               </button>
             )}
           </nav>

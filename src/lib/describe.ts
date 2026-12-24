@@ -1,6 +1,7 @@
 import { isEvent, refTitle } from './data';
-import { formatDate, formatRange } from './dates';
+import { formatDate, formatRange, formatTime } from './dates';
 import { costForTwo, formatCad, formatLocal, type Rates } from './money';
+import { startOn } from './suggest';
 import type { Place, TripEvent } from './types';
 
 const LEVEL = { value: 'Good value', mid: 'Mid-range', treat: 'A treat' };
@@ -21,11 +22,12 @@ export const localPrice = (ref: Place | TripEvent) =>
 export function describe(ref: Place | TripEvent, rates: Rates, date: string) {
   const base = { title: refTitle(ref), local: null as string | null, price: priceLabel(ref, rates), blurb: ref.blurb, photo: ref.photo, bookAhead: ref.bookAhead };
   if (isEvent(ref)) {
+    const starts = startOn(ref, date);
     return {
       ...base,
       local: ref.localTitle,
       where: ref.venue,
-      facts: [ref.someNights ? 'Some nights only' : ref.startDate === ref.endDate ? 'This day only' : ref.endDate === date ? 'Last day' : `Until ${formatDate(ref.endDate, 'day')}`],
+      facts: [starts ? formatTime(starts) : '', ref.someNights ? 'Some nights only' : ref.startDate === ref.endDate ? 'This day only' : ref.endDate === date ? 'Last day' : `Until ${formatDate(ref.endDate, 'day')}`],
       unsure: ref.dateStatus === 'expected',
       details: [ref.someNights ? 'It plays on some nights only, so check its calendar for this one before you count on it.' : '', ref.timeNote, ref.dateStatus === 'expected' ? `The 2027 date is our best estimate. ${ref.dateNote}` : '', ref.priceNote],
     };

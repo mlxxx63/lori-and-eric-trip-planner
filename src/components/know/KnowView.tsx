@@ -109,26 +109,33 @@ function Checklist({ trip, season }: { trip: Trip | null; season: 'march' | 'jul
       <p className={styles.lead}>
         {trip ? (done === list.length ? 'All done. Have a wonderful time.' : `${done} of ${list.length} done.`) : <><Link href="/#dates">Pick your dates</Link> and you can tick these off as you go.</>}
       </p>
-      {[...new Set(list.map((c) => c.when))].map((when) => (
-        <div key={when} className={styles.when}>
-          <h3>{when}</h3>
-          <ul>
-            {list.filter((c) => c.when === when).map((c) => {
-              const words = <span><strong>{c.text}</strong>{c.note}</span>;
-              return (
-                <li key={c.id}>
-                  {trip ? (
-                    <label>
-                      <input type="checkbox" checked={!!trip.checks[c.id]?.on} onChange={(e) => setCheck(c.id, e.target.checked)} />
-                      {words}
-                    </label>
-                  ) : words}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+      {[...new Set(list.map((c) => c.when))].map((when, i) => {
+        const things = list.filter((c) => c.when === when);
+        return (
+          <details key={when} className={styles.when} open={i === 0}>
+            <summary>
+              <h3>{when}</h3>
+              <span>{trip ? `${things.filter((c) => trip.checks[c.id]?.on).length} of ${things.length} done` : `${things.length} things`}</span>
+              <ChevronDown size={20} aria-hidden="true" />
+            </summary>
+            <ul>
+              {things.map((c) => {
+                const words = <span><strong>{c.text}</strong>{c.note}</span>;
+                return (
+                  <li key={c.id}>
+                    {trip ? (
+                      <label>
+                        <input type="checkbox" checked={!!trip.checks[c.id]?.on} onChange={(e) => setCheck(c.id, e.target.checked)} />
+                        {words}
+                      </label>
+                    ) : words}
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        );
+      })}
     </section>
   );
 }

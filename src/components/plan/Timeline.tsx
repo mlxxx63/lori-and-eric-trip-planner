@@ -16,7 +16,8 @@ interface Props {
   onSelect: (date: string) => void;
 }
 
-const MIN_STEP = 72;
+/** Wide enough for "Wed 10" in the text size they chose. */
+const minStep = () => Math.max(72, 4 * parseFloat(getComputedStyle(document.documentElement).fontSize));
 const TOP = 62;
 const SWING = 11;
 /** The thread weaves gently up and down, like the line in the sketch this app started from. */
@@ -36,12 +37,12 @@ function thread(count: number, step: number) {
 
 export function Timeline({ trip, days, selected, onSelect }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(MIN_STEP);
+  const [step, setStep] = useState(72);
   const [settled, setSettled] = useState(false);
 
   useLayoutEffect(() => {
     const el = scroller.current!;
-    const fit = () => setStep(Math.min(112, Math.max(MIN_STEP, el.clientWidth / days.length)));
+    const fit = () => setStep(Math.max(minStep(), Math.min(112, el.clientWidth / days.length)));
     fit();
     const watch = new ResizeObserver(fit);
     watch.observe(el);

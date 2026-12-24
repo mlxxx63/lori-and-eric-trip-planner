@@ -6,13 +6,13 @@ import { useId, useState } from 'react';
 import { PageTop } from '@/components/PageTop';
 import { bookedFlights, FLIGHT } from '@/lib/budget';
 import { CITIES } from '@/lib/data';
-import { formatDate, formatRange } from '@/lib/dates';
-import { borderStop, closestTo, duration, FLIGHTS_CHECKED, inSeason, itineraries, type Itinerary, type Journey } from '@/lib/flights';
+import { formatDate, formatRange, isSummer, partOfDay } from '@/lib/dates';
+import { borderStop, closestTo, duration, FLIGHTS_CHECKED, inSeason, itineraries, type Itinerary, type Journey, type SeasonId } from '@/lib/flights';
 import { googleFlights } from '@/lib/links';
 import { formatCad } from '@/lib/money';
 import { addItems, removeItems, setCheck, useStore } from '@/lib/store';
 import { homeDate } from '@/lib/trip';
-import type { Slot, Trip } from '@/lib/types';
+import type { Trip } from '@/lib/types';
 import styles from './flights.module.css';
 
 const route = (i: Itinerary) =>
@@ -22,10 +22,12 @@ const link = (i: Itinerary) => googleFlights({ start: i.start, home: i.end, into
 export function FlightsView() {
   const ready = useStore('ready');
   const trip = useStore('trip');
+  const season = trip && (isSummer(trip.route.start) ? 'july' : 'march');
+  const other = season === 'july' ? 'march' : 'july';
   return (
     <>
       <PageTop title="Flights from Halifax" focus="halifax">
-        <p>Nobody flies there without a stop. One change each way is as good as it gets, and most take between 9 and 16 hours.</p>
+        <p>Nobody flies there without a stop. You’ll change planes at least once each way, and most trips take between 9 and 16 hours.</p>
       </PageTop>
       {ready && trip && <Yours trip={trip} />}
 
@@ -34,10 +36,20 @@ export function FlightsView() {
         <p className={styles.lead}>
           Complete tickets for two, there and back, economy, priced on Google Flights on {formatDate(FLIGHTS_CHECKED, 'day')}. Prices move every day, so open one to see it now.
         </p>
-        <div className={styles.seasons}>
-          <Tickets title="Around early March" list={inSeason('march')} />
-          <Tickets title="Around early July" list={inSeason('july')} />
-        </div>
+        {ready && season ? (
+          <>
+            <div className={styles.oneSeason}><Tickets season={season} /></div>
+            <details className={styles.more}>
+              <summary>See what {other === 'july' ? 'July' : 'March'} would cost</summary>
+              <div className={styles.oneSeason}><Tickets season={other} /></div>
+            </details>
+          </>
+        ) : (
+          <div className={styles.seasons}>
+            <Tickets season="march" />
+            <Tickets season="july" />
+          </div>
+        )}
       </section>
 
       <section className={`page ${styles.section}`} aria-labelledby="tips">
@@ -87,7 +99,7 @@ function Yours({ trip }: { trip: Trip }) {
           <Way from={CITIES[near.homeFrom].name} to="Halifax" leg={near.home} />
           {borderStop(near.out) && (
             <p className={styles.border}>
-              You’d go through the border in {borderStop(near.out)}, between flights. Check that you’d have about three hours there.
+              Before you buy, look at the wait in {borderStop(near.out)}. The passport line is there, between flights, so you want about three hours.
               {near.tight && <strong className={styles.tight}> {near.tight}.</strong>}
             </p>
           )}
@@ -104,7 +116,7 @@ function Way({ from, to, leg }: { from: string; to: string; leg: Journey }) {
     <div className={styles.journey}>
       <ol>
         <li><strong>{leg.leaves}</strong><span>{from}</span></li>
-        {leg.via.map((v) => <li key={v} className={styles.via}><span>change in</span><span>{v}</span></li>)}
+        {leg.via.map((v) => <li key={v} className={styles.via}><span>Change in</span><span>{v}</span></li>)}
         <li><strong>{leg.arrives}{leg.nextDay ? ', next day' : ''}</strong><span>{to}</span></li>
       </ol>
       <p><Plane size={17} aria-hidden="true" /> {leg.airlines}, {duration(leg.minutes)} in all</p>
@@ -112,12 +124,12 @@ function Way({ from, to, leg }: { from: string; to: string; leg: Journey }) {
   );
 }
 
-function Tickets({ title, list }: { title: string; list: Itinerary[] }) {
+function Tickets({ season }: { season: SeasonId }) {
   return (
     <div>
-      <h3>{title}</h3>
+      <h3>{season === 'march' ? 'Around early March' : 'Around early July'}</h3>
       <ul className={styles.list}>
-        {list.map((i) => (
+        {inSeason(season).map((i) => (
           <li key={i.id}>
             <a href={link(i)} target="_blank" rel="noreferrer">
               <span className={styles.what}>
@@ -138,8 +150,6 @@ function Tickets({ title, list }: { title: string; list: Itinerary[] }) {
   );
 }
 const and = (via: string[]) => via.join(' and ');
-
-const partOf = (time: string): Slot => (time < '12:00' ? 'morning' : time < '17:00' ? 'afternoon' : 'evening');
 
 /** Once they have bought tickets, the details belong on the first and last day of the plan. */
 function Booked({ trip, into, home }: { trip: Trip; into: string; home: string }) {
@@ -162,8 +172,8 @@ function Booked({ trip, into, home }: { trip: Trip; into: string; home: string }
     removeItems(old, '');
     addItems(
       [
-        { date: trip.route.start, slot: partOf(f.outTime || '15:00'), title: `Flight to ${into}${f.out ? `, ${f.out.trim()}` : ''}`, time: f.outTime || null, refId: FLIGHT, costCad: cost, note: cost ? 'The price is for the whole trip, both ways.' : '' },
-        { date: home, slot: partOf(f.backTime || '10:00'), title: `Flight home${f.back ? `, ${f.back.trim()}` : ''}`, time: f.backTime || null, refId: FLIGHT },
+        { date: trip.route.start, slot: partOfDay(f.outTime || '15:00'), title: `Flight to ${into}${f.out ? `, ${f.out.trim()}` : ''}`, time: f.outTime || null, refId: FLIGHT, costCad: cost, note: cost ? 'The price is for the whole trip, both ways.' : '' },
+        { date: home, slot: partOfDay(f.backTime || '10:00'), title: `Flight home${f.back ? `, ${f.back.trim()}` : ''}`, time: f.backTime || null, refId: FLIGHT },
       ],
       'Your flights are on your first and last day.',
     );

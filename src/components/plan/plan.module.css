@@ -14,3 +14,9 @@
 
 .around { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 2.25rem; }
 .around > :only-child { margin-left: auto; }
+.where { font-weight: 400; }
+@media (max-width: 480px) {
+  .around { flex-wrap: nowrap; }
+  .around > * { flex: 0 1 50%; min-width: 0; padding-inline: 0.6rem; }
+  .where { display: none; }
+}

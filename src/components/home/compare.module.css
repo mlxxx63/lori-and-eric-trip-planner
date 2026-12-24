@@ -16,12 +16,12 @@
 .spread { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.25rem; margin-top: 1.2rem; animation: turn 420ms var(--out); }
 @keyframes turn { from { opacity: 0; transform: translateY(10px); } }
 .spread ul { display: grid; gap: 1.4rem; align-content: space-between; }
-.big img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 20px; background: var(--wash-deep); }
+.big img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 20px; }
 .big > div { margin-top: 1rem; }
 .big h4 { font-size: 1.6rem; }
 .big p + p { margin-top: 0.4rem; max-width: 40rem; }
 .small { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 1.1rem; align-items: center; }
-.small img { width: 116px; height: 116px; object-fit: cover; border-radius: var(--round); background: var(--wash-deep); }
+.small img { width: 116px; height: 116px; object-fit: cover; border-radius: var(--round); }
 .small h4 { font-size: 1.24rem; line-height: 1.16; }
 .when { margin-top: 0.3rem; color: var(--ink-soft); }
 .when span { margin-right: 0.45rem; color: var(--dye-ink); font-weight: 700; }

@@ -1,6 +1,8 @@
 .hero {
   position: relative;
   min-height: min(100dvh, 960px);
+  /* The skyline's own space, however large the words get */
+  padding-bottom: clamp(150px, 22vh, 200px);
   overflow: hidden;
   /* The first frame of the dye, so nothing jumps when the cloth takes over */
   background: linear-gradient(var(--indigo) 0 52%, oklch(0.42 0.085 220) 62%, oklch(0.71 0.115 125) 70%, oklch(0.95 0.012 250) 77%);
@@ -10,6 +12,9 @@
 .words h1 { font-size: clamp(2.65rem, 5.9vw, 4.5rem); }
 .note { max-width: 36rem; margin-top: 1rem; font-size: 1.16rem; }
 .from { margin-top: 0.6rem; font-family: var(--font-carved), serif; font-size: 1.4rem; }
+
+.words .next { background: var(--marigold); color: var(--indigo-deep); }
+@media (hover: hover) { .words .next:hover { background: var(--resist); } }
 
 .choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1.7rem 0 1.2rem; padding: 0; border: 0; max-width: 38rem; }
 .choice legend { margin-bottom: 0.7rem; font-weight: 700; font-size: 1.12rem; }

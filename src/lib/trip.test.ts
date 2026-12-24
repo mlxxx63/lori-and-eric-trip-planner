@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { SEASONS } from '@/components/home/season';
 import { addDays, daysBetween, formatDate, formatRange, weekday } from './dates';
-import { events, places } from './data';
+import { events, findRef, places } from './data';
 import { airbnb, googleFlights, mapsRoute } from './links';
-import { closedReason, draftDay, eventsOn, holidayOn, placesFor, runsOn } from './suggest';
-import { buildDays, changeRoute, homeDate, itemsOn, splitNights } from './trip';
-import type { PlanItem, Trip } from './types';
+import { closedReason, draftDay, eventsOn, holidayOn, placesFor, runsOn, slotFor, startOn } from './suggest';
+import { buildDays, changeRoute, homeDate, itemsOn, moveTo, splitNights } from './trip';
+import type { PlanItem, Trip, TripEvent } from './types';
 
 const route = { start: '2027-03-09', legs: [{ city: 'budapest', nights: 5 }, { city: 'vienna', nights: 4 }, { city: 'prague', nights: 4 }] } as Trip['route'];
 const item = (id: string, date: string, refId: string | null = null): PlanItem => ({ id, date, slot: 'morning', title: id, time: null, note: '', refId, costCad: null, url: null, order: 0, updatedAt: 1, deleted: false });
@@ -142,7 +143,65 @@ describe('days a market or show is not on', () => {
   });
 });
 
+describe('when things start', () => {
+  const opera = findRef('budapest-opera-hunyadi-laszlo') as TripEvent;
+  const seat = (over: Partial<PlanItem> = {}): PlanItem => ({ ...item('opera', '2027-03-12', opera.id), slot: 'evening', time: '18:00', ...over });
+
+  it('knows the time of each night, and nothing on nights it does not play', () => {
+    expect(['2027-03-12', '2027-03-13', '2027-03-19', '2027-03-21'].map((d) => startOn(opera, d))).toEqual(['18:00', null, null, '11:00']);
+  });
+  it('puts it in the part of the day it starts in, whatever they were filling in', () => {
+    expect(slotFor(opera, '2027-03-12', 'morning')).toBe('evening');
+    expect(slotFor(opera, '2027-03-21', 'evening')).toBe('morning');
+    expect(slotFor(places[0], '2027-03-12', 'evening')).toBe('evening');
+  });
+  it('takes the start of the new day when it moves, and forgets it when there is none', () => {
+    expect(moveTo(seat(), '2027-03-21')).toEqual({ date: '2027-03-21', slot: 'morning', time: '11:00' });
+    expect(moveTo(seat(), '')).toEqual({ date: '', slot: 'evening', time: null });
+    expect(moveTo(seat({ date: '', time: null }), '2027-03-14')).toEqual({ date: '2027-03-14', slot: 'evening', time: '18:00' });
+  });
+  it('never touches a time they typed themselves', () => {
+    expect(moveTo(seat({ time: '17:15' }), '2027-03-21')).toEqual({ date: '2027-03-21', slot: 'evening', time: '17:15' });
+    expect(moveTo({ ...item('lunch', '2027-03-12'), time: '12:30' }, '2027-03-13').time).toBe('12:30');
+  });
+  it('lists timed things by the clock and leaves the rest where they put them', () => {
+    const at = (id: string, order: number, time: string | null) => ({ ...item(id, '2027-03-12'), order, time });
+    const day = trip(at('opera', 1, '18:00'), at('stroll', 2, null), at('drinks', 3, '17:00'));
+    expect(itemsOn(day, '2027-03-12').map((i) => i.id)).toEqual(['drinks', 'stroll', 'opera']);
+  });
+  it('puts supper after an early opera and before a late one', () => {
+    const evening = (date: string) => draftDay(buildDays(route).find((d) => d.date === date)!, new Set()).filter((d) => d.slot === 'evening').map(({ ref }) => ('kind' in ref ? ref.kind : startOn(ref, date)));
+    expect(evening('2027-03-12')).toEqual(['18:00', 'restaurant']);
+    for (const e of events) for (const d of buildDays(route)) if (d.kind === 'stay' && d.city === e.city && (startOn(e, d.date) ?? '') >= '19:00') expect(evening(d.date)[0], d.date).toBe('restaurant');
+  });
+  it('is written as a time, on days it is really on, and never for a guessed date', () => {
+    for (const e of events.filter((x) => x.starts)) {
+      expect(e.dateStatus, e.id).toBe('confirmed');
+      for (const [date, time] of typeof e.starts === 'string' ? [[e.startDate, e.starts]] : Object.entries(e.starts!)) {
+        expect(time, e.id).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/);
+        if (typeof e.starts !== 'string') expect(runsOn(e, date), `${e.id} ${date}`).toBe(true);
+      }
+    }
+  });
+});
+
 describe('the guide', () => {
+  it('only promotes things they would be there for on the suggested dates', () => {
+    for (const { start, highlights } of Object.values(SEASONS)) {
+      const days = buildDays({ ...route, start }).filter((d) => d.kind !== 'fly-out' && d.kind !== 'fly-home');
+      for (const id of highlights) {
+        const event = findRef(id) as TripEvent;
+        expect(days.some((d) => d.city === event.city && runsOn(event, d.date)), id).toBe(true);
+        expect(event.photo, id).toBeTruthy();
+      }
+    }
+  });
+  it('writes times the way they read them at home', () => {
+    for (const x of [...events, ...places]) {
+      const text = 'kind' in x ? [x.tip, x.hoursNote, x.seasonNote, x.priceNote, x.blurb] : [x.timeNote, x.dateNote, x.priceNote, x.blurb];
+      for (const t of text) expect(t ?? '', x.id).not.toMatch(/\d:\d\d(?! ?[ap]m)/);
+    }
+  });
   it('writes every web address the way a saved plan does, so nothing looks changed', () => {
     for (const x of [...events, ...places]) for (const url of [x.officialUrl, x.sourceUrl]) if (url) expect(new URL(url).href).toBe(url);
   });

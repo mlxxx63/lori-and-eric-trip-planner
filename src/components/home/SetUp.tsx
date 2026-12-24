@@ -29,7 +29,7 @@ const ORDERS: CityId[][] = [
   ['budapest', 'prague', 'vienna'],
   ['prague', 'budapest', 'vienna'],
 ];
-const names = (order: CityId[]) => order.map((c) => CITIES[c].name).join(', then ');
+const names = (order: CityId[]) => order.map((c) => CITIES[c].name).join(', ');
 
 /** On the first page this is one section among others. On its own page it is the page, so its headings go up a level. */
 export function SetUp({ season = 'march', trip, alone }: { season?: SeasonId; trip?: Trip; alone?: boolean }) {
@@ -91,7 +91,7 @@ export function SetUp({ season = 'march', trip, alone }: { season?: SeasonId; tr
           </ol>
 
           <label className={styles.order}>
-            Which city first
+            The order you visit them
             <select className="field" value={ORDERS.findIndex((o) => o.join() === order.join())} onChange={(e) => reorder(e.target.value)}>
               {ORDERS.map((o, i) => <option key={o.join()} value={i}>{names(o)}</option>)}
             </select>
@@ -102,7 +102,7 @@ export function SetUp({ season = 'march', trip, alone }: { season?: SeasonId; tr
         <div className={styles.finish}>
           {booked && <p className={styles.booked}>Your flights are booked for {formatDate(trip.route.start)} and {formatDate(homeDate(trip.route))}. They won’t change by themselves, so talk to the airline before you change these dates.</p>}
           <p>
-            Leave <strong>{formatDate(start)}</strong>, land in {CITIES[order[0]].name} the next day, and be home <strong>{formatDate(end, 'full')}</strong>.
+            Leave <strong className="whole">{formatDate(start)}</strong>, land in {CITIES[order[0]].name} the next day, and be home <strong className="whole">{formatDate(end, 'full')}</strong>.
           </p>
           <button className="btn">{trip ? 'Save these dates' : 'Unroll our trip'}</button>
         </div>

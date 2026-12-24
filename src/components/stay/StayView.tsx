@@ -82,8 +82,8 @@ function City({ city, trip }: { city: CityId; trip: Trip | null }) {
                 <p>{a.why}</p>
                 <p className="soft">{a.watchOut}</p>
                 <div className={styles.links}>
-                  <a className="btn small" href={airbnb(a.searchText, from, to)} target="_blank" rel="noreferrer">Airbnb<span className="sr-only"> in {a.name}</span> <ExternalLink size={17} aria-hidden="true" /></a>
-                  <a className="btn small quiet" href={booking(a.searchText, from, to)} target="_blank" rel="noreferrer">Booking.com<span className="sr-only"> in {a.name}</span> <ExternalLink size={17} aria-hidden="true" /></a>
+                  <a className="btn small" href={airbnb(a.searchText, from, to)} target="_blank" rel="noreferrer">Airbnb<span className="sr-only"> in {a.name}</span><ExternalLink size={17} aria-hidden="true" /></a>
+                  <a className="btn small quiet" href={booking(a.searchText, from, to)} target="_blank" rel="noreferrer">Booking.com<span className="sr-only"> in {a.name}</span><ExternalLink size={17} aria-hidden="true" /></a>
                 </div>
               </li>
             );
@@ -117,7 +117,7 @@ function Hotel({ h, city, july, from, to, canPick, picked }: { h: Place; city: C
         <p className="soft">{h.tip}</p>
         <div className={styles.links}>
           {canPick && (picked ? <span className={styles.picked}><Check size={19} aria-hidden="true" /> Your choice</span> : <button className="btn small" onClick={() => setStay(city, { name: h.name, url: link, note: h.address, refId: h.id }, `You’re staying at ${h.name}.`)}>We’ll stay here<span className="sr-only">: {h.name}</span></button>)}
-          <a className="btn small quiet" href={booking(`${h.name}, ${CITIES[city].name}`, from, to)} target="_blank" rel="noreferrer">See prices<span className="sr-only"> for {h.name}</span> <ExternalLink size={17} aria-hidden="true" /></a>
+          <a className="btn small quiet" href={booking(`${h.name}, ${CITIES[city].name}`, from, to)} target="_blank" rel="noreferrer">See prices<span className="sr-only"> for {h.name}</span><ExternalLink size={17} aria-hidden="true" /></a>
           <a className="btn small plain" href={mapsPlace(h.name, h.address)} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden="true" /> Map<span className="sr-only"> of {h.name}</span></a>
         </div>
       </div>

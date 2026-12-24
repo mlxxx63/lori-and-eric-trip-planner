@@ -7,7 +7,7 @@ import { formatDate, formatTime } from '@/lib/dates';
 import { mapsPlace } from '@/lib/links';
 import { formatCad } from '@/lib/money';
 import { editItem, refOf, removeItems } from '@/lib/store';
-import type { Day } from '@/lib/trip';
+import { moveTo, type Day } from '@/lib/trip';
 import type { PlanItem, Slot } from '@/lib/types';
 import styles from './item.module.css';
 
@@ -60,7 +60,7 @@ function Edit({ item, days, onDone }: { item: PlanItem; days: Day[]; onDone: () 
     const moved = date !== item.date;
     editItem(
       item.id,
-      { date, slot, time: time || null, note: note.trim(), costCad: amount !== null && Number.isFinite(amount) && amount >= 0 ? Math.round(amount) : amount === null ? null : item.costCad },
+      { ...(moved && time === (item.time ?? '') ? moveTo(item, date, slot) : { date, slot, time: time || null }), note: note.trim(), costCad: amount !== null && Number.isFinite(amount) && amount >= 0 ? Math.round(amount) : amount === null ? null : item.costCad },
       moved ? `“${item.title}” moved to ${date ? formatDate(date) : 'your saved ideas'}.` : `“${item.title}” is updated.`,
     );
     onDone();
