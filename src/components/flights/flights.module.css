@@ -1,0 +1,55 @@
+.section { padding-top: clamp(2.4rem, 5vw, 3.6rem); }
+.lead { max-width: 44rem; margin: 0.7rem 0 1.3rem; font-size: 1.1rem; }
+
+.ticket { margin-top: 2rem; padding: 1.4rem clamp(1.1rem, 3vw, 2rem) 1.6rem; border-radius: 20px; background: var(--resist); box-shadow: var(--lift); }
+.ticketTop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem 2rem; }
+.ticketTop strong { font-family: var(--font-carved), serif; font-size: 1.9rem; font-variant-numeric: lining-nums; }
+.journey { margin-top: 1.5rem; }
+.journey ol { display: flex; justify-content: space-between; position: relative; }
+.journey ol::before {
+  content: '';
+  position: absolute;
+  inset: 6px 8px auto;
+  height: 4px;
+  background: radial-gradient(circle at 2px 2px, var(--indigo-bright) 1.7px, transparent 2.1px) 0 0 / 9px 4px repeat-x;
+}
+.journey li { position: relative; display: grid; justify-items: center; gap: 0.1rem; padding-top: 1.5rem; text-align: center; line-height: 1.3; }
+.journey li::before { content: ''; position: absolute; top: 0; width: 16px; height: 16px; border: 3px solid var(--indigo); border-radius: 50%; background: var(--indigo); }
+.journey li:first-child { justify-items: start; text-align: left; }
+.journey li:last-child { justify-items: end; text-align: right; }
+.journey .via::before { background: var(--resist); }
+.journey .via span:first-child { color: var(--ink-soft); font-size: 0.89rem; }
+.journey > p { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.7rem; color: var(--ink-soft); font-size: 0.95rem; }
+
+.seasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem clamp(1.5rem, 4vw, 3.5rem); }
+.list { margin-top: 0.8rem; border-top: 1px solid var(--thread); }
+.list li { border-bottom: 1px solid var(--thread); }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.9rem; padding: 0.85rem 0.6rem; margin-inline: -0.6rem; border-radius: 12px; color: inherit; text-decoration: none; }
+.list a > svg { color: var(--indigo-bright); }
+@media (hover: hover) { .list a:hover { background: var(--wash-deep); } }
+.what strong { display: block; }
+.what span { display: block; color: var(--ink-soft); font-size: 0.95rem; }
+.what .calm { color: var(--verdigris-ink); font-weight: 600; }
+.what .tight, .tight { color: var(--paprika-ink); font-weight: 600; }
+.border { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--wash-deep); }
+.price { font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+
+.tips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem clamp(1.5rem, 4vw, 3.5rem); margin: 1.2rem 0 1.6rem; }
+.tips strong { display: block; font-size: 1.1rem; }
+
+.booked { margin-top: 1.5rem; }
+.booked summary { display: inline-flex; align-items: center; min-height: 52px; padding: 0.4rem 1.2rem; border: 2px solid var(--thread); border-radius: var(--round); color: var(--indigo); font-weight: 600; cursor: pointer; list-style: none; }
+.booked summary::-webkit-details-marker { display: none; }
+@media (hover: hover) { .booked summary:hover { background: var(--wash-deep); } }
+.booked form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 40rem; margin-top: 1.2rem; }
+.booked label { display: grid; gap: 0.3rem; font-weight: 600; }
+.booked :global(.field) { font-weight: 400; }
+.booked button { justify-self: start; align-self: end; }
+.done { margin-top: 1.5rem; padding: 0.95rem 1.2rem; border-radius: var(--round); background: var(--verdigris-wash); }
+.done button { padding: 0.4rem 0; background: none; border: 0; color: var(--indigo-bright); text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 860px) { .seasons, .tips { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .journey { font-size: 0.93rem; }
+  .booked form { grid-template-columns: minmax(0, 1fr); }
+}

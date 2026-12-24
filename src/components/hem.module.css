@@ -1,0 +1,10 @@
+.hem {
+  position: relative;
+  z-index: 1;
+  height: 17px;
+  margin-top: -1px;
+  background:
+    radial-gradient(circle at 15px 3px, var(--resist) 2.3px, transparent 2.9px) 0 0 / 30px 40px repeat-x,
+    radial-gradient(circle at 15px -4px, var(--indigo) 17.4px, transparent 18px) 0 0 / 30px 40px repeat-x;
+}
+.hem[data-flip] { transform: scaleY(-1); margin: 0 0 -1px; }

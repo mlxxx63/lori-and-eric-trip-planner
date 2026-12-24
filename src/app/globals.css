@@ -1,0 +1,178 @@
+/* Kékfestő, Blaudruck, modrotisk: the indigo resist-dyed cloth Hungary, Austria and Czechia share.
+   Indigo is the cloth, white is the resist, and each city gets one accent dye. */
+:root {
+  --indigo: oklch(0.29 0.115 270);
+  --indigo-deep: oklch(0.235 0.095 271);
+  --indigo-lift: oklch(0.37 0.13 268);
+  --indigo-bright: oklch(0.47 0.165 265);
+  --ink: oklch(0.25 0.075 270);
+  --ink-soft: oklch(0.42 0.06 266);
+  --resist: oklch(0.99 0.004 260);
+  --wash: oklch(0.968 0.012 258);
+  --wash-deep: oklch(0.925 0.03 259);
+  --thread: oklch(0.83 0.055 262);
+  --on-cloth-soft: oklch(0.88 0.045 264);
+
+  --paprika: oklch(0.605 0.2 32);
+  --paprika-ink: oklch(0.46 0.165 31);
+  --paprika-wash: oklch(0.945 0.03 35);
+  --marigold: oklch(0.82 0.155 80);
+  --marigold-ink: oklch(0.47 0.1 72);
+  --marigold-wash: oklch(0.955 0.045 88);
+  --verdigris: oklch(0.66 0.1 175);
+  --verdigris-ink: oklch(0.43 0.075 180);
+  --verdigris-wash: oklch(0.95 0.028 175);
+
+  --round: 14px;
+  --round-small: 9px;
+  --lift: 0 1px 2px oklch(0.29 0.115 270 / 0.1), 0 10px 28px -14px oklch(0.29 0.115 270 / 0.34);
+  --gutter: clamp(18px, 4vw, 40px);
+  --page: 1180px;
+  --bar: 72px;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-city='budapest'] { --dye: var(--paprika); --dye-ink: var(--paprika-ink); --dye-wash: var(--paprika-wash); }
+[data-city='vienna'] { --dye: var(--marigold); --dye-ink: var(--marigold-ink); --dye-wash: var(--marigold-wash); }
+[data-city='prague'] { --dye: var(--verdigris); --dye-ink: var(--verdigris-ink); --dye-wash: var(--verdigris-wash); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+  scrollbar-color: var(--thread) var(--wash);
+}
+html[data-text='large'] { font-size: 20.5px; }
+html[data-text='largest'] { font-size: 23px; }
+
+body {
+  min-height: 100dvh;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--font-read), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--indigo);
+  caret-color: var(--paprika);
+}
+::selection { background: var(--marigold); color: var(--indigo-deep); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-carved), Georgia, serif;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.1rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+h3 { font-size: 1.4rem; line-height: 1.16; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a {
+  color: var(--indigo-bright);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 0.14em; }
+
+:focus-visible {
+  outline: 3px solid var(--indigo-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-cloth :focus-visible { outline-color: var(--marigold); }
+
+.page { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.on-cloth { background: var(--indigo); color: var(--resist); }
+/* Every page opens with cloth, and the header is printed straight onto it */
+.under-bar { margin-top: calc(var(--bar) * -1); padding-top: var(--bar); }
+.soft { color: var(--ink-soft); }
+.on-cloth .soft { color: var(--on-cloth-soft); }
+.small { font-size: 0.89rem; }
+.nums { font-variant-numeric: tabular-nums; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--marigold);
+  color: var(--indigo-deep);
+  border-radius: var(--round-small);
+}
+.skip:focus { top: 12px; }
+
+/* Buttons: one shape everywhere */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 52px;
+  padding: 0.55rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--round);
+  background: var(--indigo);
+  color: var(--resist);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms, border-color 160ms, color 160ms, transform 160ms var(--out);
+}
+.btn svg { flex: none; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn.quiet { background: transparent; border-color: var(--thread); color: var(--indigo); }
+.btn.plain { background: transparent; color: var(--indigo); padding-inline: 0.75rem; }
+.btn.small { min-height: 46px; padding: 0.4rem 0.95rem; font-size: 0.94rem; border-radius: 12px; }
+.on-cloth .btn { background: var(--resist); color: var(--indigo); }
+.on-cloth .btn.quiet { background: transparent; border-color: oklch(1 0 0 / 0.42); color: var(--resist); }
+.on-cloth .btn.plain { background: transparent; color: var(--resist); }
+@media (hover: hover) {
+  .btn:hover { background: var(--indigo-lift); }
+  .btn.quiet:hover, .btn.plain:hover { background: var(--wash-deep); }
+  .on-cloth .btn:hover { background: var(--marigold); color: var(--indigo-deep); }
+  .on-cloth .btn.quiet:hover, .on-cloth .btn.plain:hover { background: oklch(1 0 0 / 0.12); color: var(--resist); }
+}
+
+.field {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--thread);
+  border-radius: 12px;
+  background: var(--resist);
+}
+.field::placeholder { color: var(--ink-soft); opacity: 1; }
+.field:focus { outline: none; border-color: var(--indigo-bright); }
+
+@media (max-width: 860px) { :root { --bar: 60px; } }
+
+dialog { color: inherit; border: 0; padding: 0; }
+dialog::backdrop { background: oklch(0.2 0.08 271 / 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+/* Set before the first paint when this device already has a trip */
+html[data-has-trip] .before-trip { visibility: hidden; }

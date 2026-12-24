@@ -1,0 +1,4 @@
+/* The space under the words is the skyline's */
+.top { position: relative; overflow: hidden; padding-bottom: clamp(140px, 22vh, 200px); }
+.words { position: relative; width: fit-content; padding-top: clamp(1rem, 3vh, 2rem); }
+.words p { max-width: 40rem; margin-top: 0.7rem; font-size: 1.12rem; }

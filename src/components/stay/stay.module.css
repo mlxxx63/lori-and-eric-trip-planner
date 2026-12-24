@@ -1,0 +1,30 @@
+.cities { padding-top: 1.8rem; }
+
+.city { animation: turn 360ms var(--out); }
+@keyframes turn { from { opacity: 0; transform: translateY(8px); } }
+.when { margin-top: 1.4rem; font-size: 1.12rem; font-weight: 600; }
+.city section { padding-top: 2.4rem; }
+.price { font-weight: 700; }
+.price span { margin-left: 0.9rem; font-weight: 400; color: var(--ink-soft); }
+
+.chosen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.2rem; padding: 1.2rem 1.4rem; border-radius: 20px; background: var(--dye-wash); }
+.chosen h2 { font-size: 1.5rem; }
+.chosen p { white-space: pre-line; margin-top: 0.3rem; }
+.chosen a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 46px; }
+
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin: 1.1rem 0 1.2rem; }
+.areas p { margin-top: 0.3rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+
+.hotels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.1rem; }
+.hotels p { margin-top: 0.3rem; }
+.picked { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 46px; padding-inline: 1rem; border-radius: 12px; background: var(--dye-wash); color: var(--dye-ink); font-weight: 700; }
+
+.own form { display: grid; gap: 1rem; max-width: 36rem; margin-top: 1rem; }
+.own label { display: grid; gap: 0.3rem; font-weight: 600; }
+.own :global(.field) { font-weight: 400; }
+.own button { justify-self: start; }
+
+@media (max-width: 860px) {
+  .areas, .hotels { grid-template-columns: minmax(0, 1fr); }
+}

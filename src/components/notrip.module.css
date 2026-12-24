@@ -1,0 +1,4 @@
+.empty { margin-top: calc(var(--bar) * -1); padding: calc(var(--bar) + clamp(2rem, 8vh, 5rem)) 0 clamp(3rem, 9vh, 6rem); }
+.empty h1 { max-width: 16ch; }
+.empty p { max-width: 34rem; margin: 1rem 0 2rem; font-size: 1.12rem; color: var(--on-cloth-soft); }
+.row { display: flex; gap: 0.6rem; margin: 0 0 2rem -4px; }

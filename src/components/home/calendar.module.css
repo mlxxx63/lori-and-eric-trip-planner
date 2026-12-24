@@ -1,0 +1,28 @@
+.calendar { max-width: 460px; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem; }
+.top p { font-family: var(--font-carved), serif; font-weight: 700; font-size: 1.45rem; }
+.top button { display: grid; place-items: center; width: 50px; height: 50px; border: 2px solid var(--thread); border-radius: 12px; background: transparent; color: var(--indigo); }
+.top button:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) { .top button:not(:disabled):hover { background: var(--wash-deep); } }
+
+.calendar table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.calendar th { padding: 0.4rem 0; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); }
+.calendar td { padding: 2px 0; }
+.calendar td button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.06rem;
+}
+.calendar td button:disabled { color: var(--ink-soft); opacity: 0.5; cursor: default; }
+.calendar td[data-away] { background: linear-gradient(var(--wash-deep), var(--wash-deep)) center / 100% 44px no-repeat; }
+.calendar td[data-edge='start'] { background-image: linear-gradient(90deg, transparent 50%, var(--wash-deep) 50%); }
+.calendar td[data-edge='end'] { background-image: linear-gradient(90deg, var(--wash-deep) 50%, transparent 50%); }
+.calendar td[data-edge='end'] button { box-shadow: inset 0 0 0 2px var(--indigo); background: var(--resist); font-weight: 700; }
+.calendar td button[aria-pressed='true'] { background: var(--indigo); color: var(--resist); font-weight: 700; }
+@media (hover: hover) { .calendar td button:not(:disabled):not([aria-pressed='true']):hover { background: var(--marigold-wash); box-shadow: inset 0 0 0 2px var(--marigold); } }

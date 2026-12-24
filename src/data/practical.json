@@ -1,0 +1,680 @@
+{
+ "checkedOn": "2026-12-23",
+ "trains": [
+  {
+   "id": "budapest-vienna",
+   "from": "budapest",
+   "to": "vienna",
+   "minutes": 170,
+   "frequency": "about every hour",
+   "fromStation": "Budapest Keleti",
+   "toStation": "Wien Hauptbahnhof (main station)",
+   "operators": "ÖBB and MÁV Railjet, plus RegioJet",
+   "fareFrom": 19.9,
+   "fareTypical": 29,
+   "currency": "EUR",
+   "bookAhead": "ÖBB opens sales up to six months ahead and MÁV up to 90 days ahead. March tickets should be on sale already, and July tickets open in January. The cheapest seats go first.",
+   "bookUrl": "https://www.oebb.at/en/",
+   "tip": "Trains run both ways. Read the station on your ticket: RegioJet uses Budapest-Déli, and one EuroCity a day stops at Kelenföld instead of Keleti. Track works near Budapest add about 10 minutes for now. MÁV sometimes sells the same train from 13 euros, and RegioJet starts at 9.",
+   "sourceUrl": "https://seat61.com/trains-and-routes/vienna-to-budapest-by-train.htm"
+  },
+  {
+   "id": "vienna-prague",
+   "from": "vienna",
+   "to": "prague",
+   "minutes": 253,
+   "frequency": "about every two hours",
+   "fromStation": "Wien Hauptbahnhof (main station)",
+   "toStation": "Praha hlavní nádraží (main station)",
+   "operators": "ÖBB and ČD Railjet and ComfortJet, plus RegioJet",
+   "fareFrom": 14.9,
+   "fareTypical": 32,
+   "currency": "EUR",
+   "bookAhead": "ÖBB and Czech Railways (ČD) both open sales up to six months ahead. March tickets should be on sale already, and July tickets open in January. Low fares are limited, so buy once your dates are set.",
+   "bookUrl": "https://www.cd.cz/en/",
+   "tip": "Trains run both ways. A few use Praha-Holešovice instead of the main station, so read the station on your ticket. Reserve seats for 3 euros each in July or on a Friday or Sunday. RegioJet adds four trains a day, and its fares include a seat.",
+   "sourceUrl": "https://www.seat61.com/trains-and-routes/prague-to-vienna-by-train.htm"
+  },
+  {
+   "id": "budapest-prague",
+   "from": "budapest",
+   "to": "prague",
+   "minutes": 413,
+   "frequency": "about every two hours",
+   "fromStation": "Budapest Nyugati",
+   "toStation": "Praha hlavní nádraží (main station)",
+   "operators": "ČD, MÁV and ZSSK Railjet and EuroCity, plus RegioJet",
+   "fareFrom": 21,
+   "fareTypical": 35,
+   "currency": "EUR",
+   "bookAhead": "Czech Railways (ČD) opens sales up to six months ahead and usually has the best prices. March tickets should be on sale already, and July tickets open in January.",
+   "bookUrl": "https://www.cd.cz/en/",
+   "tip": "Trains run both ways. This one uses Nyugati station in Budapest, not Keleti. It takes nearly seven hours, so stopping in Vienna on the way is easier. First class starts at about 37 euros in advance, and most trains have a restaurant or café car.",
+   "sourceUrl": "https://www.seat61.com/trains-and-routes/prague-to-budapest-by-train.htm"
+  }
+ ],
+ "airports": [
+  {
+   "city": "budapest",
+   "name": "Budapest Ferenc Liszt International Airport",
+   "code": "BUD",
+   "best": "Go to the Főtaxi booth outside arrivals, and a licensed taxi takes you to your door in 30 to 40 minutes. If you are travelling light, the 100E bus goes straight downtown.",
+   "options": [
+    {
+     "name": "Főtaxi from the booth outside arrivals",
+     "minutes": 35,
+     "price": 14500,
+     "currency": "HUF",
+     "note": "For the car, usually 13,500 to 15,500. Bolt and Uber charge by the same city tariff."
+    },
+    {
+     "name": "100E airport bus to Deák Ferenc tér",
+     "minutes": 40,
+     "price": 2500,
+     "currency": "HUF",
+     "note": "Per person. Tap a bank card on board. Free from age 65 with your passport. The 24 and 72-hour travelcards are not valid on it."
+    },
+    {
+     "name": "200E bus, then metro line M3",
+     "minutes": 50,
+     "price": 850,
+     "currency": "HUF",
+     "note": "Per person on a 90-minute ticket. The cheapest way, but you change with your bags at Kőbánya-Kispest."
+    }
+   ],
+   "sourceUrl": "https://bkk.hu/en/travel-information/airport-express/"
+  },
+  {
+   "city": "vienna",
+   "name": "Vienna International Airport",
+   "code": "VIE",
+   "best": "Take a Railjet or InterCity train to Wien Hauptbahnhof, about 15 minutes, then the U1 metro or a short taxi ride. The railway through Wien Mitte is closed until the end of October 2027. With heavy bags or a late landing, book a fixed-price taxi before you fly.",
+   "options": [
+    {
+     "name": "Railjet or InterCity train to Wien Hauptbahnhof",
+     "minutes": 15,
+     "price": 5.7,
+     "currency": "EUR",
+     "note": "Per person, about twice an hour. The price adds up the 2027 city and outer zone fares; it was 5.50 in 2026. With a valid Vienna ticket you pay only the outer zone, about 2.40."
+    },
+    {
+     "name": "Pre-booked taxi to your door",
+     "minutes": 30,
+     "price": 42,
+     "currency": "EUR",
+     "note": "For the car, up to four people. This is Taxi 40100's fixed price in 2026. Ask for the airport fare when you book."
+    },
+    {
+     "name": "Vienna Airport Bus to Hauptbahnhof and Westbahnhof",
+     "minutes": 40,
+     "price": 11,
+     "currency": "EUR",
+     "note": "Per person, 20 return. Another line reaches Schwedenplatz in the old town in about 22 minutes."
+    },
+    {
+     "name": "City Airport Train (CAT) coach to Wien Mitte",
+     "minutes": 21,
+     "price": 14.9,
+     "currency": "EUR",
+     "note": "Per person. It runs as a coach every 15 minutes, not a train, until the end of October 2027."
+    }
+   ],
+   "sourceUrl": "https://www.cityairporttrain.com/en/info-service/main-line-closure/"
+  },
+  {
+   "city": "prague",
+   "name": "Václav Havel Airport Prague",
+   "code": "PRG",
+   "best": "Take Uber Airport, the airport's official taxi, for a 25 to 35 minute ride to your door. If you do not use the app, staff at the counter in arrivals can book it for you.",
+   "options": [
+    {
+     "name": "Uber Airport, the official airport taxi",
+     "minutes": 30,
+     "price": 800,
+     "currency": "CZK",
+     "note": "For the car, about 800 to the centre. You get a six-digit code to give the driver. The counter takes cash or card."
+    },
+    {
+     "name": "Airport Express bus to the main station",
+     "minutes": 40,
+     "price": 200,
+     "currency": "CZK",
+     "note": "Per person. Regular city tickets and passes are not valid on it."
+    },
+    {
+     "name": "Trolleybus 59, then metro line A",
+     "minutes": 40,
+     "price": 50,
+     "currency": "CZK",
+     "note": "Per person on a 90-minute ticket, or 46 in the app. Free from age 65. You change with your bags at Nádraží Veleslavín."
+    }
+   ],
+   "sourceUrl": "https://www.prg.aero/en/taxi"
+  }
+ ],
+ "transit": [
+  {
+   "city": "budapest",
+   "summary": "One set of tickets covers the metro, trams, buses and trolleybuses. Low-floor trams 4 and 6 and metro line M4, which has lifts at every station, are the easiest on the legs.",
+   "passes": [
+    {
+     "name": "Single ticket",
+     "price": 500,
+     "currency": "HUF",
+     "note": "One ride. It costs 700 if you buy it on the spot from the driver."
+    },
+    {
+     "name": "Block of 10 tickets",
+     "price": 4500,
+     "currency": "HUF",
+     "note": "Two people can share a paper block, one ticket each per ride."
+    },
+    {
+     "name": "24-hour travelcard",
+     "price": 2750,
+     "currency": "HUF",
+     "note": "Pays off from six rides in a day."
+    },
+    {
+     "name": "72-hour travelcard",
+     "price": 5750,
+     "currency": "HUF",
+     "note": "Not valid on the 100E airport bus or the castle funicular."
+    }
+   ],
+   "seniorNote": "Free from age 65 for visitors of any nationality, including the 100E airport bus. You need no ticket, just your passport to show an inspector. No visitor discount is listed for ages 60 to 64.",
+   "watchOut": "Stamp a paper single before you go down to the metro, or in the machine on a tram or bus. The fine is 15,000 forints if you pay within two working days and 30,000 after that. The transit company expects some fares to change in 2027, so check the price page before you go.",
+   "sourceUrl": "https://bkk.hu/en/tickets-and-passes/prices/"
+  },
+  {
+   "city": "vienna",
+   "summary": "The metro (U-Bahn), trams, buses and city trains share one ticket. The central S-Bahn line is shut between Praterstern and Hauptbahnhof until the end of October 2027, so take the U1 metro instead.",
+   "passes": [
+    {
+     "name": "Single ticket",
+     "price": 3.3,
+     "currency": "EUR",
+     "note": "3.10 in the WienMobil app. One trip in one direction, and you may change lines."
+    },
+    {
+     "name": "24-hour ticket",
+     "price": 10.6,
+     "currency": "EUR",
+     "note": "10.10 in the app. Pays off from four rides."
+    },
+    {
+     "name": "7-day ticket",
+     "price": 30,
+     "currency": "EUR",
+     "note": "26.10 in the app. Cheaper than three 24-hour tickets."
+    }
+   ],
+   "seniorNote": "None for visitors inside Vienna, where the senior single ticket ended in January 2026. From 2027 anyone 65 or over pays a reduced fare on regional trains and buses outside the city, with photo ID.",
+   "watchOut": "Stamp a paper ticket once, in the blue box, before your first ride. App tickets need no stamp. The fine is 140 euros. The U3 metro has gaps in 2027: Schlachthausgasse to Erdberg from 19 to 29 March, and Westbahnhof to Hütteldorfer Straße in July.",
+   "sourceUrl": "https://www.vienna.at/vienna-public-transport-2027-the-new-ticket-prices-are-now-set/10583666"
+  },
+  {
+   "city": "prague",
+   "summary": "Metro, trams and buses share one timed ticket, and you can change as often as you like until it runs out. For the castle, take metro line A to Malostranská and then tram 22 to Pražský hrad.",
+   "passes": [
+    {
+     "name": "30-minute ticket",
+     "price": 39,
+     "currency": "CZK",
+     "note": "36 in the PID Lítačka app. Enough for most trips in the centre."
+    },
+    {
+     "name": "90-minute ticket",
+     "price": 50,
+     "currency": "CZK",
+     "note": "46 in the app. Covers the trolleybus and metro from the airport."
+    },
+    {
+     "name": "24-hour ticket",
+     "price": 150,
+     "currency": "CZK",
+     "note": "140 in the app. One large bag travels free with it."
+    },
+    {
+     "name": "72-hour ticket",
+     "price": 350,
+     "currency": "CZK",
+     "note": "340 in the app."
+    }
+   ],
+   "seniorNote": "Free from age 65. The rule asks only for proof of age, and a passport counts. From 60 to 64 you pay half price for 30-minute, 90-minute and 24-hour tickets, so carry your passport.",
+   "watchOut": "Stamp a paper ticket once, before the metro or as you board a tram, and start an app ticket before you get on. The fine is 2,000 crowns, or 1,200 on the spot. Hradčanská metro station near the castle is closed from 16 January until late 2027. Fares are under review for 2027, so check the price list before you go.",
+   "sourceUrl": "https://www.dpp.cz/en/fares/fare-pricelist"
+  }
+ ],
+ "entry": [
+  {
+   "id": "passport-validity",
+   "title": "Check your passport dates",
+   "body": "Each passport must be valid for at least three months after the day you plan to leave the Schengen area, the group of European countries that share one border. Check both dates before you book flights.",
+   "appliesTo": "both",
+   "sourceUrl": "https://travel.gc.ca/destinations/austria"
+  },
+  {
+   "id": "ninety-days",
+   "title": "No visa for a short trip",
+   "body": "Canadians can visit without a visa for up to 90 days in any 180-day period. Hungary, Austria and Czechia are all in the Schengen area, so the days add up across them. Count any other Schengen trips from the six months before.",
+   "appliesTo": "both",
+   "sourceUrl": "https://travel.gc.ca/destinations/austria"
+  },
+  {
+   "id": "etias-march",
+   "title": "ETIAS: nothing to do for March",
+   "body": "ETIAS is a planned online travel permit for visitors who do not need a visa, including Canadians. It is not running yet and applications are not open, so you do not need it for a March 2027 trip. Any website selling one now is not official.",
+   "appliesTo": "march",
+   "sourceUrl": "https://travel.gc.ca/travelling/travelling-europe"
+  },
+  {
+   "id": "etias-july",
+   "title": "ETIAS: check again in May 2027",
+   "body": "The EU plans to start ETIAS between April and June 2027, but it has not set a date and the plan may change. For at least the first six months it would be optional, so you should be able to enter in July without it. Check the official page again in May 2027. If applications are open, apply only there; it costs 20 euros each.",
+   "appliesTo": "july",
+   "sourceUrl": "https://travel-europe.europa.eu/etias_en"
+  },
+  {
+   "id": "ees-border-check",
+   "title": "Fingerprints and a photo at the border",
+   "body": "Since 10 April 2026 the border takes your fingerprints and a photo the first time you arrive. It is free, and there is nothing to fill in ahead of time. It happens at the first Schengen airport you land at, even if you are only changing planes. The record lasts three years, so later crossings are usually quicker.",
+   "appliesTo": "both",
+   "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en"
+  },
+  {
+   "id": "first-connection",
+   "title": "Leave three hours at the first stop",
+   "body": "If you change planes in Frankfurt, Munich, Zurich, Vienna or Brussels, you go through the border there before your next flight. In December 2026 airlines and airports reported waits of 60 to 90 minutes at many hubs and more than three hours at some, with Brussels among the worst. Allow about three hours between flights. Keep both flights on one ticket so the airline rebooks you if you miss the second.",
+   "appliesTo": "both",
+   "sourceUrl": "https://travelmarketnews.com/ees-border-queues-christmas-aci-europe-a4e-iata-warning-december-2026"
+  },
+  {
+   "id": "calmer-route",
+   "title": "Routes where a queue cannot cost you a flight",
+   "body": "If your only change is outside the Schengen area, such as Toronto or London Heathrow, you clear the border at your final airport instead. A long queue there is tiring, but there is no flight to miss. At Heathrow you do not need a UK travel permit (ETA) if you stay in transfers and your bags are checked through.",
+   "appliesTo": "both",
+   "sourceUrl": "https://www.gov.uk/check-uk-visa/y/canada/no/transit/somewhere_else"
+  },
+  {
+   "id": "going-home",
+   "title": "The trip home has a border check too",
+   "body": "You go through the border again on the way home, at the last Schengen airport. Frankfurt advises travellers from outside the EU to be there at least three hours before departure. Avoid a tight connection in that direction as well.",
+   "appliesTo": "both",
+   "sourceUrl": "https://www.fraport.com/en/newsroom/press-releases/2026/q3/expects-busy-terminals-during-fall-break.html"
+  },
+  {
+   "id": "carry-passport",
+   "title": "Keep your passport on you",
+   "body": "All three countries expect you to carry identification at all times. In Hungary a photocopy is not accepted, so take the real passport and keep it in an inside pocket. Leave a copy or a photo of it somewhere safe.",
+   "appliesTo": "both",
+   "sourceUrl": "https://travel.gc.ca/destinations/hungary"
+  },
+  {
+   "id": "czech-registration",
+   "title": "Renting an apartment in Prague",
+   "body": "If you stay in private accommodation in Czechia for more than three days, you must be registered with the foreign police within three working days of arriving. Hotels normally do this for you. If you rent an apartment, ask the host to confirm it will be done.",
+   "appliesTo": "both",
+   "sourceUrl": "https://travel.gc.ca/destinations/czech-republic"
+  }
+ ],
+ "money": [
+  {
+   "city": "budapest",
+   "currency": "HUF",
+   "currencyName": "Hungarian forint",
+   "summary": "1,000 forints is about $4.20 Canadian. Cards work almost everywhere, and a little cash helps at markets and public toilets.",
+   "tipping": "Look on the bill for a service charge (szervizdíj or felszolgálási díj) of 10 to 15 percent. If it is there, no tip is expected. If not, about 10 percent is usual; tell the server the total before you pay by card.",
+   "watchOut": "When a card machine or cash machine offers Canadian dollars, choose forints. A few bars and restaurants in tourist areas do not list prices, so ask for a menu with prices before you order.",
+   "sourceUrl": "https://hungaryunlocked.com/tipping-in-hungary-budapest-guide/"
+  },
+  {
+   "city": "vienna",
+   "currency": "EUR",
+   "currencyName": "Euro",
+   "summary": "1 euro is about $1.54 Canadian. Cards are widely accepted, but small cafés and shops may want cash or set a minimum, so keep some on you.",
+   "tipping": "Round up or add 5 to 10 percent, unless a service charge is already on the bill. Tell the server the total you want to pay instead of leaving coins on the table. Saying danke as you hand over cash can be taken as keep the change.",
+   "watchOut": "Buy concert tickets from the hall's own website or box office. Costumed street sellers charge more, and since July 2026 the city has banned them from Stephansplatz and other central streets. When a card machine offers Canadian dollars, choose euros.",
+   "sourceUrl": "https://www.wien.info/en/travel-info/tourist-info/money-needs-352200"
+  },
+  {
+   "city": "prague",
+   "currency": "CZK",
+   "currencyName": "Czech koruna (crown)",
+   "summary": "100 crowns is about $6.30 Canadian. Czechia does not use the euro. Shops that take euros usually give a poor rate, so pay in crowns.",
+   "tipping": "About 10 percent in a restaurant, or round up a small bill. Check first that a service charge has not been added. Tell the server the total as you pay.",
+   "watchOut": "Compare rates before you use an exchange office, and keep the receipt. You can cancel within three hours, for up to 1,000 euros, if the rate was poor. Use a bank's own cash machine, and choose crowns if it offers Canadian dollars.",
+   "sourceUrl": "https://www.cnb.cz/en/supervision-financial-market/consumer-protection-and-financial-literacy/consumer-protection/ten_golden_rules_currency_exchange/index.html"
+  }
+ ],
+ "phrases": [
+  {
+   "city": "budapest",
+   "language": "Hungarian",
+   "speech": "hu-HU",
+   "items": [
+    { "english": "Hello", "local": "Jó napot", "say": "yoh NAH-pot" },
+    { "english": "Good morning", "local": "Jó reggelt", "say": "yoh REG-gelt" },
+    { "english": "Please", "local": "Kérem", "say": "KAY-rem" },
+    { "english": "Thank you", "local": "Köszönöm", "say": "KUH-suh-nuhm" },
+    { "english": "Yes", "local": "Igen", "say": "EE-ghen" },
+    { "english": "No", "local": "Nem", "say": "NEM" },
+    { "english": "Excuse me or sorry", "local": "Elnézést", "say": "EL-nay-zaysht" },
+    { "english": "Do you speak English?", "local": "Beszél angolul?", "say": "BEH-sayl AHN-goh-lool" },
+    { "english": "The bill, please", "local": "A számlát, kérem", "say": "ah SAHM-laht KAY-rem" },
+    { "english": "Cheers", "local": "Egészségedre", "say": "EH-gaysh-shay-geh-dreh" },
+    { "english": "Delicious", "local": "Nagyon finom", "say": "NAH-dyohn FEE-nohm" },
+    { "english": "Where is the toilet?", "local": "Hol van a mosdó?", "say": "HOHL vahn ah MOHSH-doh" }
+   ]
+  },
+  {
+   "city": "vienna",
+   "language": "German",
+   "speech": "de-AT",
+   "items": [
+    { "english": "Hello", "local": "Grüß Gott", "say": "grewss GOT" },
+    { "english": "Good morning", "local": "Guten Morgen", "say": "GOO-ten MOR-ghen" },
+    { "english": "Please", "local": "Bitte", "say": "BIT-uh" },
+    { "english": "Thank you", "local": "Danke", "say": "DAHN-kuh" },
+    { "english": "Yes", "local": "Ja", "say": "YAH" },
+    { "english": "No", "local": "Nein", "say": "NINE" },
+    { "english": "Excuse me or sorry", "local": "Entschuldigung", "say": "ent-SHOOL-dee-goong" },
+    { "english": "Do you speak English?", "local": "Sprechen Sie Englisch?", "say": "SHPREH-khen zee ENG-lish" },
+    { "english": "The bill, please", "local": "Zahlen, bitte", "say": "TSAH-len BIT-uh" },
+    { "english": "Cheers", "local": "Prost", "say": "PROHST" },
+    { "english": "Delicious", "local": "Köstlich", "say": "KUHST-likh" },
+    { "english": "Where is the toilet?", "local": "Wo ist die Toilette?", "say": "voh ist dee twah-LET-uh" }
+   ]
+  },
+  {
+   "city": "prague",
+   "language": "Czech",
+   "speech": "cs-CZ",
+   "items": [
+    { "english": "Hello", "local": "Dobrý den", "say": "DOH-bree den" },
+    { "english": "Good morning", "local": "Dobré ráno", "say": "DOH-breh RAH-noh" },
+    { "english": "Please", "local": "Prosím", "say": "PROH-seem" },
+    { "english": "Thank you", "local": "Děkuji", "say": "DYEH-koo-yee" },
+    { "english": "Yes", "local": "Ano", "say": "AH-noh" },
+    { "english": "No", "local": "Ne", "say": "NEH" },
+    { "english": "Excuse me or sorry", "local": "Promiňte", "say": "PROH-min-teh" },
+    { "english": "Do you speak English?", "local": "Mluvíte anglicky?", "say": "MLOO-vee-teh AHN-glits-kee" },
+    { "english": "The bill, please", "local": "Účet, prosím", "say": "OO-chet PROH-seem" },
+    { "english": "Cheers", "local": "Na zdraví", "say": "NAH-zdrah-vee" },
+    { "english": "Delicious", "local": "Výborné", "say": "VEE-bor-neh" },
+    { "english": "Where is the toilet?", "local": "Kde je toaleta?", "say": "GDEH yeh TOH-ah-leh-tah" }
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "id": "sunday-shops",
+   "title": "Shops close on Sundays in Austria",
+   "body": "Supermarkets and most shops in Vienna shut on Sundays and public holidays. Those in the big stations stay open, such as Billa at Praterstern and Interspar at Hauptbahnhof. Buy breakfast and picnic food on Saturday.",
+   "city": "vienna",
+   "sourceUrl": "https://www.wien.info/en/travel-info/tourist-info/opening-times-354624"
+  },
+  {
+   "id": "stamp-paper-tickets",
+   "title": "Stamp paper tickets before you ride",
+   "body": "A paper ticket only counts once it is stamped, and inspectors fine visitors too. In Vienna and Prague you stamp it once, before the first ride. In Budapest you stamp a paper single on every ride, while 24 and 72-hour travelcards need no stamp.",
+   "city": null,
+   "sourceUrl": "https://bkk.hu/en/tickets-and-passes/validation-of-paper-tickets/"
+  },
+  {
+   "id": "cash-machines-and-exchange",
+   "title": "Cash machines and exchange booths",
+   "body": "Use a cash machine attached to a bank. Euronet machines are common in tourist areas and steer you toward paying in Canadian dollars at a poor rate, so always choose the local currency. Never change money with someone on the street.",
+   "city": null,
+   "sourceUrl": "https://yourmileagemayvary.com/2026/06/24/euronet-atms-new-look-travelers/"
+  },
+  {
+   "id": "taxis",
+   "title": "Order taxis by app or phone",
+   "body": "In Budapest and Prague, order with Bolt or Uber, or by phone, instead of waving a taxi down. Every licensed Budapest taxi charges the same city tariff. In Vienna the taxi ranks are fine, and Bolt, Uber and Taxi 40100 all have apps.",
+   "city": null,
+   "sourceUrl": "https://travel.gc.ca/destinations/czech-republic"
+  },
+  {
+   "id": "water-and-toilets",
+   "title": "Tap water and public toilets",
+   "body": "Tap water is safe to drink in all three cities, so bring refillable bottles. Vienna also has more than 1,800 free drinking fountains. Public toilets usually charge a little: about 50 cents in Vienna, 10 to 20 crowns in Prague and 200 to 450 forints in Budapest.",
+   "city": null,
+   "sourceUrl": "https://wien.info/en/livable-vienna/water-in-vienna/viennese-water-435332"
+  },
+  {
+   "id": "emergencies-and-pharmacies",
+   "title": "Emergencies and pharmacies",
+   "body": "Call 112 for any emergency in all three countries. Buy painkillers and cold medicine at a pharmacy, called gyógyszertár or patika in Budapest, Apotheke in Vienna and lékárna in Prague. In Vienna, 1455 finds a pharmacy open at night or on Sunday, and +43 1 513 95 95 is a 24-hour doctors' line for visitors.",
+   "city": null,
+   "sourceUrl": "https://www.wien.info/en/travel-info/tourist-info/emergency-numbers-345142"
+  },
+  {
+   "id": "travel-medical-insurance",
+   "title": "MSI pays very little abroad",
+   "body": "Nova Scotia's MSI pays up to $525 a day for emergency hospital care outside Canada and half of some extra hospital charges, but nothing for an ambulance. The province itself advises buying travel medical insurance. Answer the health questions fully, because a mistake can void a claim.",
+   "city": null,
+   "sourceUrl": "https://www.novascotia.ca/healthcare-coverage-outside-canada-health-card"
+  },
+  {
+   "id": "plugs",
+   "title": "Plugs and voltage",
+   "body": "All three countries use two round pins and 230 volts, so one type of adapter works everywhere. Phone and laptop chargers are fine. Leave hair dryers and curling irons at home unless the label says 100 to 240 volts.",
+   "city": null,
+   "sourceUrl": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/"
+  },
+  {
+   "id": "phones",
+   "title": "Sort out phones before you fly",
+   "body": "Rogers, Telus and Bell charge about $16 to $18 a day for each phone in Europe. A two-week travel pass is about $50 to $75, and a two-week data eSIM can cost under $14 but does not carry calls on your own number. An eSIM needs an unlocked phone that supports it.",
+   "city": null,
+   "sourceUrl": "https://www.cp24.com/news/money/2026/07/30/from-travel-passes-to-esims-heres-how-you-can-avoid-high-roaming-fees-on-vacation/"
+  },
+  {
+   "id": "pickpockets",
+   "title": "Where pickpockets work",
+   "body": "In Prague, take care in the old town, around the castle, on the metro and at the main station. In Vienna it is the area around St. Stephen's Cathedral and the main stations, and in Budapest crowded buses, trains, stations and markets. Keep phones and wallets zipped away.",
+   "city": null,
+   "sourceUrl": "https://travel.gc.ca/destinations/czech-republic"
+  },
+  {
+   "id": "stairs-and-cobbles",
+   "title": "Stairs, slopes and cobbles",
+   "body": "Old Prague is cobbled and the castle is on a hill, so ride tram 22 up and walk down. In Budapest, metro line M4 has lifts at every station but line M2 is step-free at only three, so trams are often easier. Wear shoes that are already broken in.",
+   "city": null,
+   "sourceUrl": "https://bkk.hu/en/travel-information/public-transport/accessibility/accessible-transport/"
+  },
+  {
+   "id": "concert-dress",
+   "title": "What to wear to the opera or a concert",
+   "body": "Smart casual is fine, such as a nice sweater or shirt with trousers. The State Opera may turn away flip-flops, undershirts and very short shorts, and coats and bags go to the free cloakroom. It has no performances in July or August.",
+   "city": "vienna",
+   "sourceUrl": "https://www.wiener-staatsoper.at/en/practical-info/"
+  },
+  {
+   "id": "museum-closing-days",
+   "title": "Museums close on different days",
+   "body": "Many Budapest museums close on Mondays, Vienna's Natural History Museum closes on most Tuesdays, and Prague's Jewish Museum closes on Saturdays and Jewish holidays. Check the hours page before you set out.",
+   "city": null,
+   "sourceUrl": "https://www.mfab.hu/plan-your-visit-2/"
+  },
+  {
+   "id": "july-heat",
+   "title": "July heat and air conditioning",
+   "body": "July afternoons average 25 to 29 degrees, and hot spells go past 30. Newer and renovated hotels usually have air conditioning, but older small hotels and apartments may not, so get it confirmed in writing. Plan a museum or a rest for mid-afternoon.",
+   "city": null,
+   "sourceUrl": "https://www.viennatourism.org/vienna-in-summer/"
+  }
+ ],
+ "checklist": [
+  {
+   "id": "check-passports",
+   "when": "Book first",
+   "season": "both",
+   "text": "Check both passport expiry dates",
+   "note": "They must be valid for three months after you leave the Schengen area."
+  },
+  {
+   "id": "book-flights",
+   "when": "Book first",
+   "season": "both",
+   "text": "Book flights with about three hours at the first European stop",
+   "note": "The fingerprint and photo check comes before your next flight."
+  },
+  {
+   "id": "buy-medical-insurance",
+   "when": "Book first",
+   "season": "both",
+   "text": "Buy travel medical insurance",
+   "note": "MSI pays very little abroad, and some policies also cover missed connections."
+  },
+  {
+   "id": "book-hotels",
+   "when": "Book first",
+   "season": "both",
+   "text": "Book hotels, and ask about a lift and front steps",
+   "note": "Older buildings can have stairs before you reach the lift."
+  },
+  {
+   "id": "confirm-air-conditioning",
+   "when": "Book first",
+   "season": "july",
+   "text": "Get air conditioning confirmed in writing",
+   "note": "Older small hotels and apartments may not have it."
+  },
+  {
+   "id": "book-budapest-rooms-early",
+   "when": "Book first",
+   "season": "july",
+   "text": "Book Budapest rooms early",
+   "note": "The World Aquatics Championships are in the city from 26 June to 18 July 2027."
+  },
+  {
+   "id": "buy-train-tickets",
+   "when": "Book first",
+   "season": "both",
+   "text": "Buy train tickets when sales open",
+   "note": "ÖBB and Czech Railways open up to six months ahead, and the cheap seats go first."
+  },
+  {
+   "id": "buy-opera-tickets",
+   "when": "Book first",
+   "season": "march",
+   "text": "Look for opera and concert tickets",
+   "note": "The Vienna State Opera plays until 30 June; use its own website or box office."
+  },
+  {
+   "id": "check-etias",
+   "when": "A month before",
+   "season": "july",
+   "text": "Check the official ETIAS page in May 2027",
+   "note": "It may be open by then, and you should apply only on the EU site."
+  },
+  {
+   "id": "plan-holiday-closings",
+   "when": "A month before",
+   "season": "march",
+   "text": "Plan around the holiday closings",
+   "note": "Shops in Hungary shut on 15 and 26 March, and 29 March is Easter Monday in all three countries."
+  },
+  {
+   "id": "book-timed-visits",
+   "when": "A month before",
+   "season": "both",
+   "text": "Book timed visits such as the Hungarian Parliament and Schönbrunn",
+   "note": "Popular times fill up."
+  },
+  {
+   "id": "refill-prescriptions",
+   "when": "A month before",
+   "season": "both",
+   "text": "Refill prescriptions and get a printed list",
+   "note": "Ask for generic names, because brand names differ abroad."
+  },
+  {
+   "id": "choose-phone-plan",
+   "when": "A month before",
+   "season": "both",
+   "text": "Choose a phone plan or eSIM",
+   "note": "Paying by the day costs about $16 to $18 for each phone."
+  },
+  {
+   "id": "call-the-bank",
+   "when": "A month before",
+   "season": "both",
+   "text": "Tell your bank and card company you are going",
+   "note": "Ask what they charge for foreign purchases and cash withdrawals."
+  },
+  {
+   "id": "register-abroad",
+   "when": "A month before",
+   "season": "both",
+   "text": "Sign up for Registration of Canadians Abroad",
+   "note": "It is free and lets the government reach you in an emergency."
+  },
+  {
+   "id": "reread-entry-rules",
+   "when": "The week before",
+   "season": "both",
+   "text": "Read the entry rules once more on travel.gc.ca",
+   "note": "European border rules are changing through 2027."
+  },
+  {
+   "id": "recheck-trains",
+   "when": "The week before",
+   "season": "both",
+   "text": "Check train times and stations again",
+   "note": "Works can move trains, and Budapest departures use more than one station."
+  },
+  {
+   "id": "install-transit-apps",
+   "when": "The week before",
+   "season": "both",
+   "text": "Put BudapestGO, WienMobil and PID Lítačka on your phones",
+   "note": "Tickets cost a little less in the app in Vienna and Prague."
+  },
+  {
+   "id": "copy-documents",
+   "when": "The week before",
+   "season": "both",
+   "text": "Copy passports, insurance and bookings",
+   "note": "Leave one set with family and keep photos on both phones."
+  },
+  {
+   "id": "pack-medicine",
+   "when": "In the bag",
+   "season": "both",
+   "text": "Medicine in your carry-on, in its original boxes",
+   "note": "A checked bag can arrive a day or two late."
+  },
+  {
+   "id": "pack-plug-adapters",
+   "when": "In the bag",
+   "season": "both",
+   "text": "Two adapters with two round pins",
+   "note": "The same type works in all three countries."
+  },
+  {
+   "id": "pack-warm-layers",
+   "when": "In the bag",
+   "season": "march",
+   "text": "Warm coat, hat, gloves and a light rain jacket",
+   "note": "Highs are about 9 to 13 degrees, and nights drop close to freezing."
+  },
+  {
+   "id": "pack-summer-kit",
+   "when": "In the bag",
+   "season": "july",
+   "text": "Sun hat, sunscreen, water bottles and a light rain jacket",
+   "note": "Afternoons average 25 to 29 degrees, and about one day in three is wet."
+  },
+  {
+   "id": "pack-swimsuits",
+   "when": "In the bag",
+   "season": "both",
+   "text": "Swimsuits and flip-flops",
+   "note": "Budapest's thermal baths are open in both seasons."
+  }
+ ]
+}

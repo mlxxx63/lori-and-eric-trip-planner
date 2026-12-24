@@ -1,0 +1,5 @@
+.columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 5rem); padding-top: 2.6rem; }
+.list { margin-top: 0.9rem; columns: 2 280px; column-gap: 2.5rem; }
+.list li { break-inside: avoid; padding: 0.45rem 0; overflow-wrap: anywhere; }
+.list span { display: block; color: var(--ink-soft); font-size: 0.93rem; }
+@media (max-width: 860px) { .columns { grid-template-columns: minmax(0, 1fr); } }

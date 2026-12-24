@@ -1,0 +1,444 @@
+{
+ "source": "Open-Meteo ERA5 archive",
+ "years": "2016-2025",
+ "halfMonths": {
+  "budapest": [
+   {
+    "high": 5,
+    "low": -2,
+    "wetDaysPct": 27,
+    "daylightHours": 8.7
+   },
+   {
+    "high": 4,
+    "low": -3,
+    "wetDaysPct": 27,
+    "daylightHours": 9.2
+   },
+   {
+    "high": 7,
+    "low": 0,
+    "wetDaysPct": 33,
+    "daylightHours": 9.9
+   },
+   {
+    "high": 9,
+    "low": 0,
+    "wetDaysPct": 28,
+    "daylightHours": 10.7
+   },
+   {
+    "high": 11,
+    "low": 2,
+    "wetDaysPct": 32,
+    "daylightHours": 11.5
+   },
+   {
+    "high": 13,
+    "low": 3,
+    "wetDaysPct": 21,
+    "daylightHours": 12.4
+   },
+   {
+    "high": 17,
+    "low": 6,
+    "wetDaysPct": 25,
+    "daylightHours": 13.2
+   },
+   {
+    "high": 18,
+    "low": 7,
+    "wetDaysPct": 35,
+    "daylightHours": 14.1
+   },
+   {
+    "high": 20,
+    "low": 10,
+    "wetDaysPct": 36,
+    "daylightHours": 14.8
+   },
+   {
+    "high": 22,
+    "low": 12,
+    "wetDaysPct": 43,
+    "daylightHours": 15.4
+   },
+   {
+    "high": 26,
+    "low": 15,
+    "wetDaysPct": 39,
+    "daylightHours": 15.8
+   },
+   {
+    "high": 28,
+    "low": 18,
+    "wetDaysPct": 32,
+    "daylightHours": 16
+   },
+   {
+    "high": 28,
+    "low": 18,
+    "wetDaysPct": 27,
+    "daylightHours": 15.8
+   },
+   {
+    "high": 29,
+    "low": 18,
+    "wetDaysPct": 31,
+    "daylightHours": 15.3
+   },
+   {
+    "high": 29,
+    "low": 18,
+    "wetDaysPct": 25,
+    "daylightHours": 14.6
+   },
+   {
+    "high": 28,
+    "low": 18,
+    "wetDaysPct": 28,
+    "daylightHours": 13.8
+   },
+   {
+    "high": 25,
+    "low": 15,
+    "wetDaysPct": 22,
+    "daylightHours": 13
+   },
+   {
+    "high": 21,
+    "low": 12,
+    "wetDaysPct": 29,
+    "daylightHours": 12.1
+   },
+   {
+    "high": 17,
+    "low": 9,
+    "wetDaysPct": 25,
+    "daylightHours": 11.3
+   },
+   {
+    "high": 16,
+    "low": 7,
+    "wetDaysPct": 23,
+    "daylightHours": 10.4
+   },
+   {
+    "high": 12,
+    "low": 4,
+    "wetDaysPct": 29,
+    "daylightHours": 9.6
+   },
+   {
+    "high": 7,
+    "low": 2,
+    "wetDaysPct": 35,
+    "daylightHours": 9
+   },
+   {
+    "high": 5,
+    "low": 0,
+    "wetDaysPct": 30,
+    "daylightHours": 8.6
+   },
+   {
+    "high": 5,
+    "low": 0,
+    "wetDaysPct": 28,
+    "daylightHours": 8.5
+   }
+  ],
+  "vienna": [
+   {
+    "high": 4,
+    "low": -1,
+    "wetDaysPct": 31,
+    "daylightHours": 8.6
+   },
+   {
+    "high": 4,
+    "low": -2,
+    "wetDaysPct": 29,
+    "daylightHours": 9.1
+   },
+   {
+    "high": 7,
+    "low": 0,
+    "wetDaysPct": 31,
+    "daylightHours": 9.9
+   },
+   {
+    "high": 9,
+    "low": 1,
+    "wetDaysPct": 28,
+    "daylightHours": 10.6
+   },
+   {
+    "high": 10,
+    "low": 2,
+    "wetDaysPct": 24,
+    "daylightHours": 11.5
+   },
+   {
+    "high": 13,
+    "low": 3,
+    "wetDaysPct": 21,
+    "daylightHours": 12.4
+   },
+   {
+    "high": 15,
+    "low": 6,
+    "wetDaysPct": 29,
+    "daylightHours": 13.3
+   },
+   {
+    "high": 17,
+    "low": 7,
+    "wetDaysPct": 33,
+    "daylightHours": 14.1
+   },
+   {
+    "high": 19,
+    "low": 9,
+    "wetDaysPct": 41,
+    "daylightHours": 14.9
+   },
+   {
+    "high": 21,
+    "low": 12,
+    "wetDaysPct": 43,
+    "daylightHours": 15.5
+   },
+   {
+    "high": 25,
+    "low": 15,
+    "wetDaysPct": 43,
+    "daylightHours": 15.9
+   },
+   {
+    "high": 27,
+    "low": 17,
+    "wetDaysPct": 32,
+    "daylightHours": 16.1
+   },
+   {
+    "high": 27,
+    "low": 17,
+    "wetDaysPct": 30,
+    "daylightHours": 15.9
+   },
+   {
+    "high": 28,
+    "low": 18,
+    "wetDaysPct": 38,
+    "daylightHours": 15.4
+   },
+   {
+    "high": 28,
+    "low": 17,
+    "wetDaysPct": 30,
+    "daylightHours": 14.7
+   },
+   {
+    "high": 27,
+    "low": 17,
+    "wetDaysPct": 30,
+    "daylightHours": 13.9
+   },
+   {
+    "high": 24,
+    "low": 14,
+    "wetDaysPct": 31,
+    "daylightHours": 13
+   },
+   {
+    "high": 20,
+    "low": 11,
+    "wetDaysPct": 31,
+    "daylightHours": 12.1
+   },
+   {
+    "high": 17,
+    "low": 9,
+    "wetDaysPct": 37,
+    "daylightHours": 11.3
+   },
+   {
+    "high": 15,
+    "low": 8,
+    "wetDaysPct": 25,
+    "daylightHours": 10.4
+   },
+   {
+    "high": 11,
+    "low": 5,
+    "wetDaysPct": 27,
+    "daylightHours": 9.6
+   },
+   {
+    "high": 7,
+    "low": 2,
+    "wetDaysPct": 32,
+    "daylightHours": 8.9
+   },
+   {
+    "high": 5,
+    "low": 0,
+    "wetDaysPct": 38,
+    "daylightHours": 8.5
+   },
+   {
+    "high": 6,
+    "low": 0,
+    "wetDaysPct": 28,
+    "daylightHours": 8.4
+   }
+  ],
+  "prague": [
+   {
+    "high": 4,
+    "low": -1,
+    "wetDaysPct": 47,
+    "daylightHours": 8.3
+   },
+   {
+    "high": 4,
+    "low": -3,
+    "wetDaysPct": 28,
+    "daylightHours": 8.9
+   },
+   {
+    "high": 5,
+    "low": -2,
+    "wetDaysPct": 37,
+    "daylightHours": 9.7
+   },
+   {
+    "high": 8,
+    "low": 0,
+    "wetDaysPct": 33,
+    "daylightHours": 10.5
+   },
+   {
+    "high": 9,
+    "low": 0,
+    "wetDaysPct": 31,
+    "daylightHours": 11.4
+   },
+   {
+    "high": 12,
+    "low": 2,
+    "wetDaysPct": 31,
+    "daylightHours": 12.4
+   },
+   {
+    "high": 15,
+    "low": 4,
+    "wetDaysPct": 31,
+    "daylightHours": 13.4
+   },
+   {
+    "high": 16,
+    "low": 5,
+    "wetDaysPct": 31,
+    "daylightHours": 14.3
+   },
+   {
+    "high": 19,
+    "low": 8,
+    "wetDaysPct": 33,
+    "daylightHours": 15.1
+   },
+   {
+    "high": 20,
+    "low": 10,
+    "wetDaysPct": 43,
+    "daylightHours": 15.8
+   },
+   {
+    "high": 24,
+    "low": 13,
+    "wetDaysPct": 35,
+    "daylightHours": 16.2
+   },
+   {
+    "high": 26,
+    "low": 15,
+    "wetDaysPct": 40,
+    "daylightHours": 16.4
+   },
+   {
+    "high": 25,
+    "low": 15,
+    "wetDaysPct": 38,
+    "daylightHours": 16.1
+   },
+   {
+    "high": 27,
+    "low": 16,
+    "wetDaysPct": 39,
+    "daylightHours": 15.6
+   },
+   {
+    "high": 26,
+    "low": 16,
+    "wetDaysPct": 33,
+    "daylightHours": 14.9
+   },
+   {
+    "high": 25,
+    "low": 15,
+    "wetDaysPct": 34,
+    "daylightHours": 14
+   },
+   {
+    "high": 23,
+    "low": 13,
+    "wetDaysPct": 28,
+    "daylightHours": 13.1
+   },
+   {
+    "high": 19,
+    "low": 10,
+    "wetDaysPct": 29,
+    "daylightHours": 12.1
+   },
+   {
+    "high": 16,
+    "low": 8,
+    "wetDaysPct": 41,
+    "daylightHours": 11.2
+   },
+   {
+    "high": 15,
+    "low": 7,
+    "wetDaysPct": 33,
+    "daylightHours": 10.3
+   },
+   {
+    "high": 10,
+    "low": 3,
+    "wetDaysPct": 29,
+    "daylightHours": 9.4
+   },
+   {
+    "high": 6,
+    "low": 1,
+    "wetDaysPct": 34,
+    "daylightHours": 8.7
+   },
+   {
+    "high": 4,
+    "low": -1,
+    "wetDaysPct": 34,
+    "daylightHours": 8.2
+   },
+   {
+    "high": 5,
+    "low": 0,
+    "wetDaysPct": 31,
+    "daylightHours": 8.1
+   }
+  ]
+ }
+}

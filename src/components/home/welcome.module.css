@@ -1,0 +1,38 @@
+.hero {
+  position: relative;
+  min-height: min(100dvh, 960px);
+  overflow: hidden;
+  /* The first frame of the dye, so nothing jumps when the cloth takes over */
+  background: linear-gradient(var(--indigo) 0 52%, oklch(0.42 0.085 220) 62%, oklch(0.71 0.115 125) 70%, oklch(0.95 0.012 250) 77%);
+}
+.hero[data-live] { background: var(--indigo); }
+.words { position: relative; width: fit-content; padding: clamp(1.2rem, 4.5vh, 3.4rem) 0 0.9rem; }
+.words h1 { font-size: clamp(2.65rem, 5.9vw, 4.5rem); }
+.note { max-width: 36rem; margin-top: 1rem; font-size: 1.16rem; }
+.from { margin-top: 0.6rem; font-family: var(--font-carved), serif; font-size: 1.4rem; }
+
+.choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1.7rem 0 1.2rem; padding: 0; border: 0; max-width: 38rem; }
+.choice legend { margin-bottom: 0.7rem; font-weight: 700; font-size: 1.12rem; }
+.choice label { position: relative; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span {
+  display: block;
+  height: 100%;
+  padding: 0.85rem 1.1rem 0.95rem;
+  border: 2px solid oklch(1 0 0 / 0.5);
+  border-radius: var(--round);
+  background: var(--indigo);
+  line-height: 1.35;
+  transition: background-color 200ms, color 200ms, border-color 200ms;
+}
+.choice strong { display: block; font-size: 1.22rem; }
+.choice input:checked + span { background: var(--resist); border-color: var(--resist); color: var(--indigo); }
+.choice input:focus-visible + span { outline: 3px solid var(--marigold); outline-offset: 3px; }
+@media (hover: hover) { .choice input:not(:checked):hover + span { border-color: var(--resist); } }
+
+@media (max-width: 860px) { .hero { min-height: calc(100dvh - 72px); } }
+@media (max-width: 480px) {
+  .note { font-size: 1.05rem; }
+  .choice { gap: 0.6rem; }
+  .choice span { padding: 0.7rem 0.8rem 0.8rem; font-size: 0.94rem; }
+}

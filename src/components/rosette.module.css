@@ -1,0 +1,38 @@
+.rosette {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size, 72px);
+  aspect-ratio: 1;
+  color: var(--resist);
+}
+.rosette svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.blank { r: 27px; fill: var(--indigo); stroke: currentColor; stroke-width: 1.7; transition: r 300ms var(--out), opacity 200ms; }
+[data-any] .blank { opacity: 0; }
+.eye { fill: var(--resist); }
+.resist { fill: var(--resist); }
+.dye { fill: var(--dye); }
+.thread { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 0.1 4.45; stroke-linecap: round; }
+
+/* The bloom: each new ring opens out from the middle, once, when its part of the day is filled. */
+.ring { transform-origin: 0 0; animation: bloom 620ms var(--out) backwards; }
+@keyframes bloom {
+  from { opacity: 0; transform: scale(0.35) rotate(-40deg); }
+}
+
+.label {
+  position: relative;
+  font-weight: 700;
+  font-size: calc(var(--size, 72px) * 0.255);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.label svg { position: static; width: 1.15em; height: 1.15em; }
+[data-any] .label { color: var(--indigo); }
+
+[data-tone='page'].rosette { color: var(--indigo); }
+[data-tone='page'] .blank { r: 27px; fill: var(--resist); }
+[data-tone='page'] .eye { fill: var(--indigo); }
+[data-tone='page'] .resist { fill: var(--indigo); }
+[data-tone='page'][data-any] .label { color: var(--resist); }

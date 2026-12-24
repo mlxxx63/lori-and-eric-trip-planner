@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets and machine-local settings
+.env*
+!.env.example
+.vercel/
+.claude/
+
+# personal photos never go in the public repo
+/public/photos/
+
+# tool scratch
+.impeccable/
+.playwright-mcp/
+supabase/.temp/
+supabase/.branches/
+.DS_Store

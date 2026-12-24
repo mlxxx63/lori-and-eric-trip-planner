@@ -1,0 +1,61 @@
+.head h1 { font-size: clamp(2.1rem, 4vw, 2.9rem); }
+.sub { margin-top: 0.35rem; color: var(--ink-soft); font-size: 1.05rem; }
+.city { color: var(--dye-ink); font-weight: 700; }
+
+.weather { display: flex; flex-wrap: wrap; gap: 0.35rem 1.35rem; margin-top: 0.9rem; font-size: 0.95rem; }
+.weather li { display: flex; align-items: center; gap: 0.4rem; }
+.weather svg { width: 20px; height: 20px; color: var(--ink-soft); }
+
+.note, .travel { margin-top: 1.4rem; padding: 1.1rem 1.25rem; border-radius: var(--round); }
+.note { background: var(--marigold-wash); }
+.note h2, .travel h2 { font-size: 1.28rem; line-height: 1.2; }
+.note p, .travel p { margin-top: 0.35rem; }
+.travel { display: grid; grid-template-columns: auto 1fr; gap: 1rem; background: var(--dye-wash); }
+.travel > svg { width: 30px; height: 30px; color: var(--dye-ink); margin-top: 0.1rem; }
+.travel a { display: inline-flex; align-items: center; min-height: 44px; margin: 0.15rem 1.4rem -0.4rem 0; }
+
+/* The three parts of the day hang on one thread */
+.slots { margin-top: 1.9rem; }
+.slot { position: relative; padding: 0 0 1.7rem 62px; }
+.slot::before {
+  content: '';
+  position: absolute;
+  left: 20.5px;
+  top: 48px;
+  bottom: 2px;
+  width: 3px;
+  background: radial-gradient(circle at 1.5px 1.5px, var(--indigo-bright) 1.35px, transparent 1.7px) 0 0 / 3px 8px repeat-y;
+  opacity: 0.6;
+}
+.slot:last-child::before { display: none; }
+.marker {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--indigo);
+  border-radius: 50%;
+  background: var(--resist);
+  color: var(--indigo);
+  transition: background-color 260ms, color 260ms;
+}
+.marker svg { width: 23px; height: 23px; }
+.slot[data-filled] .marker { background: var(--indigo); color: var(--resist); }
+.slot[data-target] .marker { border-color: var(--dye); box-shadow: 0 0 0 4px var(--dye-wash), 0 0 0 6px var(--dye); }
+.slot h2 { font-size: 1.5rem; line-height: 36px; }
+.items { display: grid; gap: 0.7rem; margin: 0.6rem 0 0.8rem; }
+.add { margin-top: 0.35rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.cost { margin-top: 1rem; color: var(--ink-soft); font-size: 0.95rem; }
+
+@media (max-width: 480px) {
+  .slot { padding-left: 46px; }
+  .slot::before { left: 16.5px; top: 42px; }
+  .marker { width: 36px; height: 36px; top: 0; }
+  .marker svg { width: 19px; height: 19px; }
+  .actions .btn, .actions > * { flex: 1 1 100%; }
+}

@@ -1,0 +1,49 @@
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* Room for the focus ring and the biggest swing */
+  padding-block: 4px 12px;
+}
+.scroller::-webkit-scrollbar { display: none; }
+.strip { position: relative; display: flex; margin-inline: auto; }
+.legs { display: flex; height: 24px; margin-inline: auto; }
+.legs > span { flex: none; }
+.legs b { position: sticky; left: 18px; display: inline-block; font-size: 1.02rem; line-height: 24px; white-space: nowrap; color: var(--dye); }
+.legs [data-city='budapest'] { color: oklch(0.76 0.135 38); }
+.legs [data-city='prague'] { color: oklch(0.8 0.09 175); }
+
+.thread { position: absolute; left: 0; top: 0; overflow: visible; animation: unroll 1500ms cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+.thread path { fill: none; stroke: var(--resist); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 7.4; }
+@keyframes unroll { from { clip-path: inset(-40px 100% -40px 0); } to { clip-path: inset(-40px 0 -40px 0); } }
+
+.day {
+  --size: 66px;
+  position: relative;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 124px auto;
+  padding: 0 0 6px;
+  background: none;
+  border: 0;
+  color: var(--resist);
+  animation: arrive 520ms var(--out) backwards;
+}
+@keyframes arrive { from { opacity: 0; transform: scale(0.7); } }
+
+.bead { position: relative; align-self: center; display: block; transition: scale 260ms var(--out); }
+.train { position: absolute; z-index: 1; left: -13px; top: 50%; width: 24px; height: 24px; translate: -50% -50%; padding: 3px; border-radius: 7px; background: var(--indigo); }
+
+.date { padding: 0.28rem 0.5rem; border-radius: 9px; font-size: 0.89rem; line-height: 1.1; white-space: nowrap; }
+.day[aria-pressed='true'] .date { background: var(--resist); color: var(--indigo); font-weight: 700; }
+.day[aria-pressed='true'] .bead { scale: 1.16; }
+.day:focus-visible { outline: none; }
+.day:focus-visible .date { outline: 3px solid var(--marigold); outline-offset: 3px; }
+@media (hover: hover) {
+  .day:hover .bead { scale: 1.08; }
+  .day[aria-pressed='true']:hover .bead { scale: 1.16; }
+}
+
+/* On a phone the days run off both edges, so it is plain there are more */
+@media (max-width: 860px) { .scroller { margin-inline: calc(var(--gutter) * -1); } }
