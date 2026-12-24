@@ -1,0 +1,11 @@
+.letter { padding-top: clamp(2.6rem, 6vw, 4rem); }
+.card { display: grid; gap: clamp(1.4rem, 3vw, 2.6rem); align-items: center; padding: clamp(1rem, 3vw, 2rem); border-radius: 20px; background: var(--resist); box-shadow: var(--lift); }
+.card[data-photos] { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+.card img { display: block; width: 100%; height: auto; border-radius: var(--round); }
+.card h2 { margin-bottom: 0.9rem; }
+.line { max-width: 34rem; font-size: 1.24rem; }
+.line + .line { margin-top: 0.7rem; }
+.from { margin-top: 0.8rem; font-family: var(--font-carved), serif; font-size: 1.4rem; }
+.snaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; max-width: 27rem; margin-top: 1.6rem; }
+
+@media (max-width: 760px) { .card[data-photos] { grid-template-columns: minmax(0, 1fr); } }

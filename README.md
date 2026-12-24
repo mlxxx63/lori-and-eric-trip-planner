@@ -17,6 +17,8 @@ It is made to be easy on a laptop and a phone: large type that can go larger, pl
 
 Open [`src/config.ts`](src/config.ts) and sign the card.
 
+Photos for the card go in `public/photos/` as `together.webp`, `times-square.webp` and `lunch.webp`. That folder is not in the repo, so deploy with `vercel deploy --prod` from a computer that has it. A build without the photos simply shows the card without them.
+
 ## Run it
 
 You need Node 22 or newer.

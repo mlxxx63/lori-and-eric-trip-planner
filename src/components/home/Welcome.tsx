@@ -4,6 +4,7 @@ import { useRef, useSyncExternalStore } from 'react';
 import { Cloth } from '@/components/cloth/Cloth';
 import { useWords } from '@/components/cloth/useWords';
 import { Hem } from '@/components/Hem';
+import { Letter } from '@/components/Letter';
 import { GIFT } from '@/config';
 import { today } from '@/lib/dates';
 import type { SeasonId } from '@/lib/flights';
@@ -37,7 +38,6 @@ export function Welcome({ season, onSeason, live }: Props) {
           <div className={styles.words} ref={words}>
             <h1>{christmas ? `${GIFT.greeting},` : 'Hello,'} {GIFT.names}</h1>
             <p className={styles.note}>{GIFT.note}</p>
-            {GIFT.from && <p className={styles.from}>{GIFT.from}</p>}
             <fieldset className={styles.choice}>
               <legend>When would you like to go?</legend>
               {Object.values(SEASONS).map((s) => (
@@ -50,11 +50,15 @@ export function Welcome({ season, onSeason, live }: Props) {
                 </label>
               ))}
             </fieldset>
-            <a className={`btn ${styles.next}`} href="#dates">Choose the day you leave</a>
+            <div className={styles.actions}>
+              <a className={`btn ${styles.next}`} href="#dates">Choose the day you leave</a>
+              <a className="btn quiet" href="#note">Read your note</a>
+            </div>
           </div>
         </div>
       </section>
       <Hem />
+      <Letter />
     </>
   );
 }

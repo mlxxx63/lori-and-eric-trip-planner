@@ -2,6 +2,7 @@
 
 import { ArrowLeft, Printer } from 'lucide-react';
 import Link from 'next/link';
+import { PHOTOS } from '@/components/Letter';
 import { NoTrip } from '@/components/NoTrip';
 import { GIFT } from '@/config';
 import { stayDates } from '@/lib/budget';
@@ -43,8 +44,13 @@ function Paper({ trip }: { trip: Trip }) {
         <button className="btn" onClick={() => window.print()}><Printer size={20} aria-hidden="true" /> Print</button>
       </div>
 
-      <h1>{GIFT.names}</h1>
-      <p className={styles.dates}>{trip.route.legs.map((l) => CITIES[l.city].name).join(', ')}. {formatRange(trip.route.start, homeDate(trip.route))} {trip.route.start.slice(0, 4)}</p>
+      <header className={styles.cover}>
+        <div>
+          <h1>{GIFT.names}</h1>
+          <p className={styles.dates}>{trip.route.legs.map((l) => CITIES[l.city].name).join(', ')}. {formatRange(trip.route.start, homeDate(trip.route))} {trip.route.start.slice(0, 4)}</p>
+        </div>
+        {PHOTOS && <img src="/photos/together.webp" width={880} height={1100} alt="Lori and Eric" />}
+      </header>
 
       <section>
         <h2>Where you’re staying</h2>

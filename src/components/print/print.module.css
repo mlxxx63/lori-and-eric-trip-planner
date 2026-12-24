@@ -1,6 +1,8 @@
 .paper { max-width: 820px; margin: 0 auto; padding: 1.5rem var(--gutter) 4rem; background: var(--resist); min-height: 100dvh; }
 .buttons { display: flex; justify-content: space-between; gap: 0.7rem; margin-bottom: 2rem; }
 .paper h1 { font-size: 3rem; }
+.cover { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.cover img { flex: none; width: 30%; max-width: 170px; height: auto; border-radius: var(--round-small); }
 .dates { margin-top: 0.4rem; font-size: 1.15rem; }
 .paper section { padding-top: 1.7rem; }
 .paper h2 { font-size: 1.5rem; }

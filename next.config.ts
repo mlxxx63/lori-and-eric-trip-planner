@@ -1,9 +1,12 @@
+import { existsSync } from 'node:fs';
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
+  // Their photos are kept out of the public code, so only a build that has them shows them.
+  env: { NEXT_PUBLIC_PHOTOS: existsSync('public/photos/together.webp') ? 'yes' : '' },
   async headers() {
     return [
       {

@@ -6,6 +6,7 @@ import { useRef } from 'react';
 import { Cloth } from '@/components/cloth/Cloth';
 import { useWords } from '@/components/cloth/useWords';
 import { Hem } from '@/components/Hem';
+import { Letter } from '@/components/Letter';
 import { Rosette } from '@/components/Rosette';
 import { GIFT } from '@/config';
 import { estimate, stayDates } from '@/lib/budget';
@@ -162,6 +163,8 @@ export function TripHome({ trip }: { trip: Trip }) {
           <Link className="btn quiet" href="/print"><Printer size={21} aria-hidden="true" /> Print it</Link>
         </div>
       </section>
+
+      <Letter />
     </>
   );
 }

@@ -11,7 +11,7 @@
 .words { position: relative; width: fit-content; padding: clamp(1.2rem, 4.5vh, 3.4rem) 0 0.9rem; }
 .words h1 { font-size: clamp(2.65rem, 5.9vw, 4.5rem); }
 .note { max-width: 36rem; margin-top: 1rem; font-size: 1.16rem; }
-.from { margin-top: 0.6rem; font-family: var(--font-carved), serif; font-size: 1.4rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
 .words .next { background: var(--marigold); color: var(--indigo-deep); }
 @media (hover: hover) { .words .next:hover { background: var(--resist); } }
