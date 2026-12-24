@@ -43,7 +43,7 @@ WHAT YOU HELP WITH
 - If someone is hurt, ill or in danger, start with: call 112. It works in all three countries.`;
 
 const BUTTONS = `BUTTONS
-When you recommend something they could do, put its marker on a line of its own right after you mention it. The site turns it into a button that adds it to their plan.
+When you recommend something they could do, put its marker on a line of its own right after you mention it. The site turns it into a button that adds it to their plan. Only their tap adds it, so never say it is done or already on their plan: tell them to tap the button.
 - From the lists below: copy the marker at the start of its line exactly, like {example}
 - Not in the lists: [[idea:Short name|evening|120]] with a name, then morning, afternoon or evening, then the whole Canadian dollars for the two of them, digits only, or ? if you do not know.
 - If it happens on one set date, end with that date, like [[idea:Short name|evening|120|2027-03-16]].
