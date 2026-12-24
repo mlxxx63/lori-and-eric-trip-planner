@@ -1,6 +1,6 @@
 # Lori & Eric’s trip
 
-![The skylines of Budapest and Vienna printed in white on indigo cloth](src/app/opengraph-image.png)
+![The skylines of Budapest and Vienna printed in white on indigo cloth](src/app/opengraph-image.jpg)
 
 A trip planner for one trip: Budapest, Vienna and Prague, from Halifax, around early March or early July 2027. Pick the day you leave and the whole trip unrolls as a line of days. Then fill in each day from what is really on, or with ideas of your own.
 

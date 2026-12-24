@@ -1,14 +1,20 @@
 // Keeps the planner working on a train with no signal: pages and code from this device when the
 // network does not answer, photos and fonts from this device first.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PAGES = ['/', '/plan', '/flights', '/stay', '/good-to-know', '/share', '/print', '/dates'];
 
+/** Saves a page together with the code it runs on, so it also opens if they never visited it with a signal. */
+async function keepPage(path) {
+  const response = await fetch(path, { cache: 'no-cache' });
+  if (!response.ok) return;
+  const html = await response.clone().text();
+  const needs = new Set(html.match(/\/_next\/static\/[\w./~%-]+\.(?:js|css|woff2)/g));
+  const [pages, code] = await Promise.all([caches.open(`pages-${VERSION}`), caches.open(`code-${VERSION}`)]);
+  await Promise.allSettled([pages.put(path, response), ...[...needs].map(async (url) => (await code.match(url)) ?? code.add(url))]);
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(`pages-${VERSION}`)
-      .then((cache) => Promise.allSettled(PAGES.map((path) => cache.add(path))))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil(Promise.allSettled(PAGES.map(keepPage)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
